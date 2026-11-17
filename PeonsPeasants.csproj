@@ -1,0 +1,113 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>false</ImplicitUsings>
+    <RootNamespace>PeonsPeasants</RootNamespace>
+    <AssemblyName>PeonsPeasants</AssemblyName>
+    <Description>Town NPCs for Valheim: shopkeepers, guildmasters, criers, hirelings, nobles and wanderers, and the shops they keep.</Description>
+
+    <!-- ONE source of truth for the version: it flows into the generated PeonsBuild.Version constant that BepInPlugin reads, and the assembly's version. -->
+    <PeonsVersion>0.1.0</PeonsVersion>
+    <Version>$(PeonsVersion)</Version>
+
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=PeonsPeasants</PathMap>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+
+    <!-- CS8632: ServerSync.cs carries nullable annotations and is compiled in with nullable off. -->
+    <NoWarn>CS8632</NoWarn>
+    <!-- The off-game harness has its own project; the Unity project and the bundle are not sources. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**;tools/**;HexiumDist/**;unity-project/**;Bundles/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!--
+    Every reference comes from the shared libs-Tools set; nothing is copied into this project or its output.
+    While the project sits in ~/WubarrkCODING/PeonsPeasants it reads libs-Tools over the share; once it moves into ValheimMods/ beside libs-Tools, the
+    sibling folder wins. Override with -p:LibsTools=<dir>.
+  -->
+  <PropertyGroup>
+    <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)/../libs-Tools/assembly_valheim.dll')">$(MSBuildProjectDirectory)/../libs-Tools</LibsTools>
+    <LibsTools Condition="'$(LibsTools)' == ''">$(HOME)/ArchShare/WubarrkCODING/ValheimMods/libs-Tools</LibsTools>
+  </PropertyGroup>
+
+  <!-- Shared source from libs-Tools, compiled in (the house standard): ServerSync locks the settings to the server (PeonsSync.cs); the gilt frame draws the store. -->
+  <ItemGroup>
+    <Compile Include="$(LibsTools)/ServerSync.cs" Link="libs-Tools/ServerSync.cs" />
+    <Compile Include="$(LibsTools)/SharedUI/GiltFrameTheme.cs" Link="libs-Tools/GiltFrameTheme.cs" />
+  </ItemGroup>
+
+  <!-- The NPC bodies, carried inside the DLL (MeshyBodies loads them from this resource). A build without the bundle keeps the placeholder bodies. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Bundles/peonspeasants-bodies.bundle" LogicalName="peonspeasants-bodies.bundle" Condition="Exists('Bundles/peonspeasants-bodies.bundle')" />
+  </ItemGroup>
+
+  <!-- The vendor table lives in the release package (HexiumDist/plugins) and is copied beside the built DLL too, where VendorTable reads it. -->
+  <ItemGroup>
+    <None Include="HexiumDist/plugins/peonspeasants-vendors.json" Link="peonspeasants-vendors.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Private members are called directly through the publicizer, never through reflection strings, so a game update that renames one is
+         a BUILD error here instead of a silent runtime no-op. -->
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.1" PrivateAssets="all" />
+    <Reference Include="assembly_valheim"><HintPath>$(LibsTools)/assembly_valheim.dll</HintPath><Publicize>true</Publicize><Private>False</Private></Reference>
+    <Reference Include="assembly_utils"><HintPath>$(LibsTools)/assembly_utils.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="assembly_guiutils"><HintPath>$(LibsTools)/assembly_guiutils.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Splatform"><HintPath>$(LibsTools)/Splatform.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(LibsTools)/0Harmony.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(LibsTools)/BepInEx.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(LibsTools)/UnityEngine.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(LibsTools)/UnityEngine.CoreModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(LibsTools)/UnityEngine.PhysicsModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(LibsTools)/UnityEngine.AnimationModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>$(LibsTools)/UnityEngine.AssetBundleModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(LibsTools)/UnityEngine.ParticleSystemModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(LibsTools)/UnityEngine.InputLegacyModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(LibsTools)/UnityEngine.IMGUIModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(LibsTools)/UnityEngine.TextRenderingModule.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(LibsTools)/UnityEngine.UIModule.dll</HintPath><Private>False</Private></Reference>
+    <!-- ServerSync's version-error banner reads a TMP_Text. -->
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(LibsTools)/Unity.TextMeshPro.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(LibsTools)/UnityEngine.UI.dll</HintPath><Private>False</Private></Reference>
+    <!-- The vendor table and the shelves' save are JSON: Newtonsoft, from the ValheimModding-JsonDotNET package (a manifest dependency; Valheim 1.0 also ships it). Never bundled. -->
+    <Reference Include="Newtonsoft.Json"><HintPath>$(LibsTools)/Newtonsoft.Json.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="CheckLibsTools" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(LibsTools)/assembly_valheim.dll')" Text="libs-Tools not found at '$(LibsTools)'. Mount the share or pass -p:LibsTools=..." />
+  </Target>
+
+  <!-- VERSION GENERATION: the version constant as C#, so nothing is kept in step by hand. Written into obj/. -->
+  <Target Name="PeonsGenerateVersion" BeforeTargets="BeforeCompile;CoreCompile">
+    <PropertyGroup>
+      <PeonsVersionFile>$(IntermediateOutputPath)PeonsVersion.g.cs</PeonsVersionFile>
+    </PropertyGroup>
+    <ItemGroup>
+      <PeonsVersionLine Include="// &lt;auto-generated /&gt; Generated by PeonsPeasants.csproj. Do not edit." />
+      <PeonsVersionLine Include="namespace PeonsPeasants" />
+      <PeonsVersionLine Include="{" />
+      <PeonsVersionLine Include="    internal static class PeonsBuild" />
+      <PeonsVersionLine Include="    {" />
+      <PeonsVersionLine Include="        internal const string Version = &quot;$(PeonsVersion)&quot;%3B" />
+      <PeonsVersionLine Include="    }" />
+      <PeonsVersionLine Include="}" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(PeonsVersionFile)" Lines="@(PeonsVersionLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(PeonsVersionFile)" />
+      <FileWrites Include="$(PeonsVersionFile)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <!-- Stage the DLL for the release package (fold-package.py zips HexiumDist/); the vendor table already lives there. -->
+    <MakeDir Directories="$(ProjectDir)HexiumDist/plugins" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)HexiumDist/plugins" />
+  </Target>
+
+</Project>

@@ -1,0 +1,6945 @@
+{
+  "format": 1,
+  "about": "Peons & Peasants' town vendors: what each trade sells and buys back, in coins (tools/build_vendors.py builds it from the pack's item catalogue). Edit freely: a prefab the game does not know is skipped. roles: a role name -> the stock lists it sells (a role not here keeps no shop). tier = the progression tier an item is gated at (Unrestricted = always on sale). towns (optional): a town id -> the highest tier its shops sell; a town not named sells up to BlackForest.",
+  "game": "l-1.0.17",
+  "buyBack": 0.5,
+  "restockGameDays": 1,
+  "purse": 1000,
+  "roles": {
+    "Alchemist": [
+      "Alchemist"
+    ],
+    "AnimalTrainer": [
+      "AnimalTrainer"
+    ],
+    "Architect": [
+      "Architect"
+    ],
+    "Armorer": [
+      "Armorer"
+    ],
+    "Baker": [
+      "Baker"
+    ],
+    "Bard": [
+      "Bard"
+    ],
+    "Barkeeper": [
+      "Drinks"
+    ],
+    "Beekeeper": [
+      "Beekeeper"
+    ],
+    "Blacksmith": [
+      "Blacksmith"
+    ],
+    "BlacksmithGuildmaster": [
+      "Blacksmith"
+    ],
+    "Bowyer": [
+      "Bowyer"
+    ],
+    "Butcher": [
+      "Butcher"
+    ],
+    "Carpenter": [
+      "Carpenter"
+    ],
+    "Cobbler": [
+      "Cobbler"
+    ],
+    "Cook": [
+      "Cook"
+    ],
+    "CustomHairstylist": [
+      "CustomHairstylist"
+    ],
+    "Farmer": [
+      "Farmer"
+    ],
+    "Fisherman": [
+      "Fisherman"
+    ],
+    "Furtrader": [
+      "Furtrader"
+    ],
+    "Healer": [
+      "Healer"
+    ],
+    "Herbalist": [
+      "Herbalist"
+    ],
+    "InnKeeper": [
+      "Drinks",
+      "Tavern",
+      "Feasts"
+    ],
+    "Jeweler": [
+      "Jeweler"
+    ],
+    "Mage": [
+      "Mage"
+    ],
+    "MageGuildmaster": [
+      "Mage"
+    ],
+    "Provisioner": [
+      "Provisioner"
+    ],
+    "Rancher": [
+      "Rancher"
+    ],
+    "Scribe": [
+      "Scribe"
+    ],
+    "Shipwright": [
+      "Shipwright"
+    ],
+    "Tailor": [
+      "Tailor"
+    ],
+    "TailorGuildmaster": [
+      "Tailor"
+    ],
+    "Tanner": [
+      "Tanner"
+    ],
+    "TavernKeeper": [
+      "Drinks",
+      "Tavern"
+    ],
+    "Tinker": [
+      "Tinker"
+    ],
+    "TinkerGuildmaster": [
+      "Tinker"
+    ],
+    "Waiter": [
+      "Drinks",
+      "Tavern"
+    ],
+    "Weaponsmith": [
+      "Weaponsmith"
+    ],
+    "Weaver": [
+      "Weaver"
+    ]
+  },
+  "towns": {},
+  "lists": {
+    "Alchemist": [
+      {
+        "prefab": "MeadSwimmer",
+        "name": "Draught of Vananidir",
+        "price": 8,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_HunterMead",
+        "name": "Hunter’s Mead",
+        "price": 8,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_HuskarlMead",
+        "name": "Húskarl’s Mead",
+        "price": 8,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SkjaldmaerMead",
+        "name": "Skjaldmær’s Mead",
+        "price": 8,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_BrawlerMead",
+        "name": "Brawler's Mead",
+        "price": 9,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_HermadrMead",
+        "name": "Hermaðr’s Mead",
+        "price": 9,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SkogarmadrMead",
+        "name": "Skógarmaðr’s Mead",
+        "price": 9,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MeadFrostResist",
+        "name": "Frost Resistance Mead",
+        "price": 10,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MeadStrength",
+        "name": "Mead of Troll Endurance",
+        "price": 10,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_DrengrMead",
+        "name": "Drengr’s Mead",
+        "price": 10,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_HersirMead",
+        "name": "Hersir’s Mead",
+        "price": 10,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_VikingrMead",
+        "name": "Vikingr’s Mead",
+        "price": 10,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MeadPoisonResist",
+        "name": "Poison Resistance Mead",
+        "price": 11,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadHasty",
+        "name": "Tonic of Ratatosk",
+        "price": 12,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadHealthMinor",
+        "name": "Minor Healing Mead",
+        "price": 12,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadStaminaMinor",
+        "name": "Minor Stamina Mead",
+        "price": 12,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_LightningResistMead",
+        "name": "Lightning Resistance Mead",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeadHealthMedium",
+        "name": "Medium Healing Mead",
+        "price": 13,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MeadTamer",
+        "name": "Brew of Animal Whispers",
+        "price": 15,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "MeadLightfoot",
+        "name": "Lightfoot Mead",
+        "price": 18,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_SeidkonaMead",
+        "name": "Seiðkona’s Mead",
+        "price": 20,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBzerker",
+        "name": "Berserkir Mead",
+        "price": 21,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "BarleyWine",
+        "name": "Fire Resistance Barley Wine",
+        "price": 26,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeadEitrMinor",
+        "name": "Minor Eitr Mead",
+        "price": 28,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_LimbsplitterCordial",
+        "name": "Limbsplitter's Cordial",
+        "price": 29,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_WandererCordial",
+        "name": "Wanderer's Cordial",
+        "price": 29,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBugRepellent",
+        "name": "Anti-Sting Concoction",
+        "price": 30,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeadStaminaMedium",
+        "name": "Medium Stamina Mead",
+        "price": 30,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SkjaldmaerCordial",
+        "name": "Skjaldmær's Cordial",
+        "price": 32,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadHealthMajor",
+        "name": "Major Healing Mead",
+        "price": 33,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_IronfangCordial",
+        "name": "Ironfang's Cordial",
+        "price": 34,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_GefjunMead",
+        "name": "Gefjun's Mead",
+        "price": 36,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_BonebreakerCordial",
+        "name": "Bonebreaker's Cordial",
+        "price": 37,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_VitkiMead",
+        "name": "Vitki’s Mead",
+        "price": 39,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_BattleragerCordial",
+        "name": "Battlerager's Cordial",
+        "price": 40,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_BlaandBase",
+        "name": "Blaand Base",
+        "price": 40,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_HunterMeadBase",
+        "name": "Mead Base: Hunter",
+        "price": 42,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadBaseSwimmer",
+        "name": "Mead Base: Vananidir",
+        "price": 44,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_HuskarlMeadBase",
+        "name": "Mead Base: Húskarl",
+        "price": 44,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SkjaldmaerMeadBase",
+        "name": "Mead Base: Skjaldmær",
+        "price": 44,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_VitkiCordial",
+        "name": "Vitki's Cordial",
+        "price": 44,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_SkogarmadrMeadBase",
+        "name": "Mead Base: Skógarmaðr",
+        "price": 46,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_ArtificerDecoction",
+        "name": "Artificer’s Decoction",
+        "price": 49,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_FarmerDecoction",
+        "name": "Plowmaster’s Decoction",
+        "price": 49,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_BrawlerMeadBase",
+        "name": "Mead Base: Brawler",
+        "price": 50,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_HermadrMeadBase",
+        "name": "Mead Base: Hermaðr",
+        "price": 51,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_RogueCordial",
+        "name": "Rogue's Cordial",
+        "price": 53,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBaseStrength",
+        "name": "Mead Base: Troll Endurance",
+        "price": 54,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_DrengrMeadBase",
+        "name": "Mead Base: Drengr",
+        "price": 54,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_HersirMeadBase",
+        "name": "Mead Base: Hersir",
+        "price": 54,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_VikingrMeadBase",
+        "name": "Mead Base: Vikingr",
+        "price": 54,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MeadBaseFrostResist",
+        "name": "Mead Base: Frost Resistance",
+        "price": 55,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_BeastmasterBlaandBase",
+        "name": "Blaand Base: Beastmaster",
+        "price": 55,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeadStaminaLingering",
+        "name": "Lingering Stamina Mead",
+        "price": 56,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBasePoisonResist",
+        "name": "Mead Base: Poison Resistance",
+        "price": 59,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadBaseBzerker",
+        "name": "Mead base: Berserkir",
+        "price": 66,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadBaseHasty",
+        "name": "Mead base: Ratatosk",
+        "price": 66,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_LightningResistMeadBase",
+        "name": "Mead Base: Lightning Resistance",
+        "price": 66,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeadBaseHealthMedium",
+        "name": "Mead Base: Medium Healing",
+        "price": 68,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MeadBaseTasty",
+        "name": "Mead Base: Tasty",
+        "price": 69,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadEitrLingering",
+        "name": "Lingering Eitr Mead",
+        "price": 70,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "MeadBaseHealthMinor",
+        "name": "Mead Base: Minor Healing",
+        "price": 71,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadBaseTamer",
+        "name": "Mead Base: Animal Whispers",
+        "price": 79,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "MeadHealthLingering",
+        "name": "Lingering Healing Mead",
+        "price": 79,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "MeadBaseStaminaMinor",
+        "name": "Mead Base: Minor Stamina",
+        "price": 88,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadBaseLightFoot",
+        "name": "Mead Base: Lightfoot",
+        "price": 96,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_SeidkonaMeadBase",
+        "name": "Mead Base: Seiðkona",
+        "price": 108,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_ChefDecoction",
+        "name": "Cauldron Keeper’s Decoction",
+        "price": 112,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_DvergrTonic",
+        "name": "Dvergr Tonic",
+        "price": 112,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_CloudberryAleBase",
+        "name": "Ale Base: Cloudberry",
+        "price": 128,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BarleyWineBase",
+        "name": "Barley Wine Base: Fire Resistance",
+        "price": 138,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SvalinnEssence",
+        "name": "Svalinn's Essence",
+        "price": 145,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBaseEitrMinor",
+        "name": "Mead Base: Minor Eitr",
+        "price": 150,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBaseStaminaMedium",
+        "name": "Mead Base: Medium Stamina",
+        "price": 162,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeadBaseBugRepellent",
+        "name": "Mead Base: Anti-Sting",
+        "price": 164,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeadBaseHealthMajor",
+        "name": "Mead Base: Major Healing",
+        "price": 178,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_ArbalistMead",
+        "name": "Dvergr Arbalist Mead",
+        "price": 189,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_GefjunMeadBase",
+        "name": "Mead Base: Gefjun",
+        "price": 195,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_VitkiMeadBase",
+        "name": "Mead Base: Vitki",
+        "price": 208,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBaseStaminaLingering",
+        "name": "Mead Base: Lingering Stamina",
+        "price": 300,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_VineberryAleBase",
+        "name": "Ale Base: Vineberry",
+        "price": 345,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_Nogginfog",
+        "name": "Nogginfog",
+        "price": 367,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBaseEitrLingering",
+        "name": "Mead Base: Lingering Eitr",
+        "price": 375,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_Booze",
+        "name": "Booze",
+        "price": 380,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_Tunnelrumbler",
+        "name": "Tunnelrumbler",
+        "price": 406,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadBaseHealthLingering",
+        "name": "Mead Base: Lingering Health",
+        "price": 425,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_DvergrMeadBase",
+        "name": "Mead Base: Dvergr",
+        "price": 995,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_ArbalistMeadBase",
+        "name": "Mead Base: Arbalist",
+        "price": 1018,
+        "stock": 2,
+        "tier": "Mistlands"
+      }
+    ],
+    "AnimalTrainer": [
+      {
+        "prefab": "SaddleMoose",
+        "name": "Moose Saddle",
+        "price": 641,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SaddleAsksvin",
+        "name": "Asksvin Saddle",
+        "price": 1205,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SaddleLox",
+        "name": "Lox Saddle",
+        "price": 1412,
+        "stock": 2,
+        "tier": "Plains"
+      }
+    ],
+    "Armorer": [
+      {
+        "prefab": "HelmetDNMediumHood",
+        "name": "Hood of the Vanguard",
+        "price": 49,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "HelmetBerserkerUndead",
+        "name": "Vilebone Visage",
+        "price": 81,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArmorBronzeChest",
+        "name": "Bronze Plate Tunic",
+        "price": 105,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorBronzeLegs",
+        "name": "Bronze Plate Leggings",
+        "price": 105,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "HelmetBronze",
+        "name": "Bronze Helmet",
+        "price": 105,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorBerserkerUndeadChest",
+        "name": "Vilebone Cage",
+        "price": 149,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArmorBerserkerUndeadLegs",
+        "name": "Vilebone Drapes",
+        "price": 194,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ShieldBronzeBuckler",
+        "name": "Bronze Buckler",
+        "price": 196,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ShieldSerpentscale",
+        "name": "Serpent Scale Shield",
+        "price": 216,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "HelmetCrownofValheim",
+        "name": "Crown of Valheim",
+        "price": 266,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ShieldBanded",
+        "name": "Banded Shield",
+        "price": 291,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "CapeDeepNorth",
+        "name": "Moose Hide Cape",
+        "price": 296,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ShieldIronBuckler",
+        "name": "Iron Buckler",
+        "price": 331,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "ArmorAshlandsMediumChest",
+        "name": "Breastplate of Ask",
+        "price": 356,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ArmorAshlandsMediumlegs",
+        "name": "Trousers of Ask",
+        "price": 356,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "HelmetAshlandsMediumHood",
+        "name": "Hood of Ask",
+        "price": 356,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ShieldIronTower",
+        "name": "Iron Tower Shield",
+        "price": 372,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "ShieldSilver",
+        "name": "Silver Shield",
+        "price": 441,
+        "stock": 2,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "HelmetCarapace",
+        "name": "Carapace Helmet",
+        "price": 496,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "HelmetPadded",
+        "name": "Padded Helmet",
+        "price": 504,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArmorPaddedCuirass",
+        "name": "Padded Cuirass",
+        "price": 566,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArmorPaddedGreaves",
+        "name": "Padded Greaves",
+        "price": 566,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArmorIronChest",
+        "name": "Iron Scale Mail",
+        "price": 636,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "ArmorIronLegs",
+        "name": "Iron Greaves",
+        "price": 636,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "HelmetIron",
+        "name": "Iron Helmet",
+        "price": 636,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "ArmorCarapaceChest",
+        "name": "Carapace Breastplate",
+        "price": 658,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "ArmorCarapaceLegs",
+        "name": "Carapace Greaves",
+        "price": 658,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "ArmorDeepNorthMediumChest",
+        "name": "Chestpiece of the Vanguard",
+        "price": 682,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ArmorDeepNorthMediumlegs",
+        "name": "Trousers of the Vanguard",
+        "price": 682,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ShieldBlackmetal",
+        "name": "Black Metal Shield",
+        "price": 716,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ShieldCarapaceBuckler",
+        "name": "Carapace Buckler",
+        "price": 789,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "CapeAsh",
+        "name": "Ashen Cape",
+        "price": 831,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ShieldCarapace",
+        "name": "Carapace Shield",
+        "price": 839,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "ShieldBlackmetalTower",
+        "name": "Black Metal Tower Shield",
+        "price": 915,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ShieldGoldBuckler",
+        "name": "Nord Buckler",
+        "price": 982,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "HelmetDrake",
+        "name": "Drake Helmet",
+        "price": 1039,
+        "stock": 2,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "ArmorWolfChest",
+        "name": "Wolf Hide Chestpiece",
+        "price": 1056,
+        "stock": 2,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "HelmetDNHeavy",
+        "name": "Helmet of the Protector",
+        "price": 1069,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ArmorWolfLegs",
+        "name": "Wolf Hide Trousers",
+        "price": 1081,
+        "stock": 2,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "ArmorDeepNorthHeavyChest",
+        "name": "Breastplate of the Protector",
+        "price": 1102,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ArmorDeepNorthHeavylegs",
+        "name": "Trousers of the Protector",
+        "price": 1102,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ShieldFlametal",
+        "name": "Flametal Shield",
+        "price": 1179,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ShieldGold",
+        "name": "Nord Shield",
+        "price": 1245,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ShieldFlametalTower",
+        "name": "Flametal Tower Shield",
+        "price": 1516,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ShieldGoldTower",
+        "name": "Nord Greatshield",
+        "price": 1958,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "HelmetFlametal",
+        "name": "Flametal Helmet",
+        "price": 2531,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ArmorFlametalLegs",
+        "name": "Flametal Greaves",
+        "price": 2954,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ArmorFlametalChest",
+        "name": "Flametal Breastplate",
+        "price": 2971,
+        "stock": 1,
+        "tier": "Ashlands"
+      }
+    ],
+    "Baker": [
+      {
+        "prefab": "Oat",
+        "name": "Oats",
+        "price": 3,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_AncientBarkFlour",
+        "name": "Ancient Bark Flour",
+        "price": 3,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "CookedSealBlubber",
+        "name": "Cooked Seal Blubber",
+        "price": 5,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "KaleChips",
+        "name": "Kale Chips",
+        "price": 16,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BreadDough",
+        "name": "Bread Dough",
+        "price": 19,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UncookedJuggedNeck",
+        "name": "Uncooked Jugged Neck",
+        "price": 22,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_RugbraudDough",
+        "name": "Rúgbrauð Dough",
+        "price": 25,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Bread",
+        "name": "Bread",
+        "price": 26,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UnbakedHoneyCookies",
+        "name": "Unbaked Honey-Nut Cookies",
+        "price": 27,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BakedPoteitr",
+        "name": "Baked Poteitr",
+        "price": 30,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_JuggedNeck",
+        "name": "Jugged Neck",
+        "price": 30,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_Rugbraud",
+        "name": "Rúgbrauð",
+        "price": 34,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UnbakedButteredTentacle",
+        "name": "Unbaked Buttered Tentacle",
+        "price": 34,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeatPlatterUncooked",
+        "name": "Uncooked Meat Platter",
+        "price": 35,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "OvenPancake",
+        "name": "Oven Pancake",
+        "price": 36,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_HoneyCookies",
+        "name": "Honey-Nut Cookies",
+        "price": 37,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UnbakedRaspberryPie",
+        "name": "Unbaked Raspberry Pie",
+        "price": 39,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UnbakedGlazedCod",
+        "name": "Unbaked Honey Glazed Cod",
+        "price": 41,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UncookedWrappedTetra",
+        "name": "Uncooked Wrapped Tetra",
+        "price": 41,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VikingCupcakeUncooked",
+        "name": "Unbaked Sweetbread",
+        "price": 41,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "HoneyGlazedChickenUncooked",
+        "name": "Uncooked Honey Glazed Chicken",
+        "price": 42,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_JourneyBreadDough",
+        "name": "Journey Bread Dough",
+        "price": 42,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UnbakedOozedSerpent",
+        "name": "Unbaked Oozed Serpent",
+        "price": 42,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_ButteredTentacle",
+        "name": "Buttered Kraken Tentacle",
+        "price": 46,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeatPlatter",
+        "name": "Meat Platter",
+        "price": 48,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_PaltbrodDough",
+        "name": "Paltbröd Dough",
+        "price": 49,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_UncookedJuggedHare",
+        "name": "Uncooked Jugged Hare",
+        "price": 52,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_RaspberryPie",
+        "name": "Raspberry Pie",
+        "price": 53,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "LoxPieUncooked",
+        "name": "Unbaked Lox Pie",
+        "price": 55,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_GlazedCod",
+        "name": "Honey Glazed Coral Cod",
+        "price": 56,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_WrappedTetra",
+        "name": "Bacon Wrapped Tetra",
+        "price": 56,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VikingCupcake",
+        "name": "Frosted Sweetbread",
+        "price": 56,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "HoneyGlazedChicken",
+        "name": "Honey Glazed Chicken",
+        "price": 57,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_JourneyBread",
+        "name": "Journey Bread",
+        "price": 57,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_OozedSerpent",
+        "name": "Oozed Serpent",
+        "price": 57,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MisthareSupremeUncooked",
+        "name": "Uncooked Misthare Supreme",
+        "price": 58,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_UnbakedStuffedHeart",
+        "name": "Unbaked Stuffed Drake Heart",
+        "price": 62,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UnbakedStuffedTurnips",
+        "name": "Unbaked Stuffed Turnips",
+        "price": 63,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_Paltbrod",
+        "name": "Paltbröd",
+        "price": 66,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_JuggedHare",
+        "name": "Jugged Hare",
+        "price": 70,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "FishAndBreadUncooked",
+        "name": "Uncooked Fish 'n' Bread",
+        "price": 72,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MagicallyStuffedShroomUncooked",
+        "name": "Uncooked Stuffed Mushroom",
+        "price": 72,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "LoxPie",
+        "name": "Lox Meat Pie",
+        "price": 74,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UncookedOvernightBroth",
+        "name": "Uncooked Overnight Broth",
+        "price": 76,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MisthareSupreme",
+        "name": "Misthare Supreme",
+        "price": 78,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "RoastedCrustPieUncooked",
+        "name": "Uncooked Roasted Crust Pie",
+        "price": 82,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_StuffedHeart",
+        "name": "Stuffed Drake Heart",
+        "price": 83,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "PiquantPieUncooked",
+        "name": "Uncooked Piquant Pie",
+        "price": 85,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_StuffedTurnips",
+        "name": "Stuffed Turnips",
+        "price": 85,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "FishAndBread",
+        "name": "Fish 'n' Bread",
+        "price": 97,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MagicallyStuffedShroom",
+        "name": "Stuffed Mushroom",
+        "price": 97,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_OvernightBroth",
+        "name": "Overnight Broth",
+        "price": 102,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "RoastedCrustPie",
+        "name": "Roasted Crust Pie",
+        "price": 110,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "PiquantPie",
+        "name": "Piquant Pie",
+        "price": 114,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UncookedGlazedVolture",
+        "name": "Uncooked Beer Glazed Volture",
+        "price": 138,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UnbakedRoastedFruit",
+        "name": "Uncooked Roasted Fruit",
+        "price": 165,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_GlazedVolture",
+        "name": "Beer Glazed Volture",
+        "price": 185,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UncookedJuggedSalmon",
+        "name": "Uncooked Jugged Salmon",
+        "price": 188,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_RoastedFruit",
+        "name": "Roasted Fruit",
+        "price": 220,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_JuggedSalmon",
+        "name": "Jugged Salmon",
+        "price": 251,
+        "stock": 5,
+        "tier": "DeepNorth"
+      }
+    ],
+    "Beekeeper": [
+      {
+        "prefab": "Honey",
+        "name": "Honey",
+        "price": 2,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "QueenBee",
+        "name": "Queen Bee",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      }
+    ],
+    "Blacksmith": [
+      {
+        "prefab": "BronzeNails",
+        "name": "Bronze Nails",
+        "price": 1,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Coal",
+        "name": "Coal",
+        "price": 1,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "IronNails",
+        "name": "Iron Nails",
+        "price": 3,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "BGP_Glass",
+        "name": "Glass",
+        "price": 4,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Copper",
+        "name": "Copper",
+        "price": 9,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Tin",
+        "name": "Tin",
+        "price": 9,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Chain",
+        "name": "Chain",
+        "price": 12,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "Bronze",
+        "name": "Bronze",
+        "price": 15,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Iron",
+        "name": "Iron",
+        "price": 25,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "Silver",
+        "name": "Silver",
+        "price": 40,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "Gold",
+        "name": "Bloodgold",
+        "price": 42,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_NidavellirBronze",
+        "name": "Niðavellir Bronze",
+        "price": 56,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "BlackMetal",
+        "name": "Black Metal",
+        "price": 60,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "FlametalNew",
+        "name": "Flametal",
+        "price": 110,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_GoKParts",
+        "name": "Goblet Parts",
+        "price": 965,
+        "stock": 2,
+        "tier": "Ashlands"
+      }
+    ],
+    "Bowyer": [
+      {
+        "prefab": "ArrowFire",
+        "name": "Fire Arrow",
+        "price": 1,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArrowFlint",
+        "name": "Flinthead Arrow",
+        "price": 1,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArrowWood",
+        "name": "Wood Arrow",
+        "price": 1,
+        "stock": 200,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SeekerArrow",
+        "name": "Seeker Arrow",
+        "price": 1,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "SignalArrow",
+        "name": "Signal Arrow",
+        "price": 1,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "TorchArrow",
+        "name": "Torch Arrow",
+        "price": 1,
+        "stock": 200,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "TurretBoltWood",
+        "name": "Wooden Missile",
+        "price": 1,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArrowBronze",
+        "name": "Bronzehead Arrow",
+        "price": 2,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArrowIron",
+        "name": "Ironhead Arrow",
+        "price": 2,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArrowNeedle",
+        "name": "Needle Arrow",
+        "price": 2,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArrowObsidian",
+        "name": "Obsidian Arrow",
+        "price": 2,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArrowPoison",
+        "name": "Poison Arrow",
+        "price": 2,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BoltBone",
+        "name": "Bone Bolt",
+        "price": 2,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BoltCarapace",
+        "name": "Carapace Bolt",
+        "price": 2,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "HarpoonArrow",
+        "name": "Harpoon Arrow",
+        "price": 2,
+        "stock": 200,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArrowCarapace",
+        "name": "Carapace Arrow",
+        "price": 3,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "ArrowFrost",
+        "name": "Frost Arrow",
+        "price": 3,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArrowSilver",
+        "name": "Silver Arrow",
+        "price": 3,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BoltIron",
+        "name": "Iron Bolt",
+        "price": 3,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "PinningArrow",
+        "name": "Pinning Arrow",
+        "price": 3,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "TurretBolt",
+        "name": "Black Metal Missile",
+        "price": 4,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ThunderArrow",
+        "name": "Thunder Arrow",
+        "price": 5,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BoltCharred",
+        "name": "Charred Bolt",
+        "price": 6,
+        "stock": 200,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "MistTorchArrow",
+        "name": "Mist Torch Arrow",
+        "price": 6,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MendingArrow",
+        "name": "Mending Arrow",
+        "price": 7,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "SapperArrow",
+        "name": "Sapper Arrow",
+        "price": 7,
+        "stock": 200,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "AshenArrow",
+        "name": "Ashen Arrow",
+        "price": 8,
+        "stock": 200,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BoltBlackmetal",
+        "name": "Black Metal Bolt",
+        "price": 8,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "ArrowCharred",
+        "name": "Charred Arrow",
+        "price": 9,
+        "stock": 200,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "TurretBoltFlametal",
+        "name": "Flametal Missile",
+        "price": 9,
+        "stock": 200,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SnareArrow",
+        "name": "Snare Arrow",
+        "price": 11,
+        "stock": 200,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "TarArrow",
+        "name": "Tar Arrow",
+        "price": 16,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BBH_BlackForest_Bow",
+        "name": "Black Forest Bow",
+        "price": 19,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArrowBloodGold",
+        "name": "Bloodgold Arrow",
+        "price": 21,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BoltBloodGold",
+        "name": "Bloodgold Bolt",
+        "price": 21,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "FrostfireArrow",
+        "name": "Frostfire Arrow",
+        "price": 21,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ThunderbloodArrow",
+        "name": "Thunderblood Arrow",
+        "price": 21,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "TurretBoltBloodgold",
+        "name": "Bloodgold Missile",
+        "price": 25,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "RiftArrow",
+        "name": "Rift Arrow",
+        "price": 48,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "Bow",
+        "name": "Crude Bow",
+        "price": 50,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "GrappleArrow",
+        "name": "Grapple Arrow",
+        "price": 52,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BBH_Seeker_Bow",
+        "name": "Seeker Bow",
+        "price": 60,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BowFineWood",
+        "name": "Finewood Bow",
+        "price": 86,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "RimewardArrow",
+        "name": "Rimeward Arrow",
+        "price": 93,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BulwarkArrow",
+        "name": "Bulwark Arrow",
+        "price": 94,
+        "stock": 200,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "AegisArrow",
+        "name": "Aegis Arrow",
+        "price": 98,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "SpiritArrow",
+        "name": "Spirit Arrow",
+        "price": 104,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BBH_Frostbite_Bow",
+        "name": "Frostbite Bow",
+        "price": 142,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "BBH_Bonemaw_Bow",
+        "name": "Bonemaw Bow",
+        "price": 182,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "EitrArrow",
+        "name": "Eitr Arrow",
+        "price": 285,
+        "stock": 200,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "CrossbowArbalest",
+        "name": "Arbalest",
+        "price": 291,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BBH_InfusionCleanse",
+        "name": "Cleansing Infusion",
+        "price": 422,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BBH_InfusionBlood",
+        "name": "Blood Infusion",
+        "price": 445,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BBH_InfusionPrimal",
+        "name": "Primal Infusion",
+        "price": 445,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BBH_InfusionStorm",
+        "name": "Storm Infusion",
+        "price": 445,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BowHuntsman",
+        "name": "Huntsman Bow",
+        "price": 711,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "GrapplingHook",
+        "name": "Grappling Hook",
+        "price": 719,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BowSpineSnap",
+        "name": "Spinesnap",
+        "price": 754,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BowDraugrFang",
+        "name": "Draugr Fang",
+        "price": 1099,
+        "stock": 2,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "BBH_Thunder_Bow",
+        "name": "Thunder Bow",
+        "price": 1230,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "CrossbowRipper",
+        "name": "Ripper",
+        "price": 1349,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BowAshlands",
+        "name": "Ash Fang",
+        "price": 1424,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BowGold",
+        "name": "Nord Bow",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "CrossbowGold",
+        "name": "Nord Crossbow",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BBH_Eitr_Bow",
+        "name": "Eitr Bow",
+        "price": 1574,
+        "stock": 1,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BowAshlandsBlood",
+        "name": "Blood Fang",
+        "price": 2504,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BowAshlandsRoot",
+        "name": "Root Fang",
+        "price": 2504,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BowAshlandsStorm",
+        "name": "Storm Fang",
+        "price": 2504,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "CrossbowRipperBlood",
+        "name": "Wound Ripper",
+        "price": 2822,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "CrossbowRipperLightning",
+        "name": "Storm Ripper",
+        "price": 2822,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "CrossbowRipperNature",
+        "name": "Root Ripper",
+        "price": 2822,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BowGold_BloodLightning",
+        "name": "Thunderblood Bow",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BowGold_FrostFire",
+        "name": "Frostfire Bow",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "CrossbowGold_BloodLightning",
+        "name": "Thunderblood Crossbow",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "CrossbowGold_FrostFire",
+        "name": "Frostfire Crossbow",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BBH_Surtling_Bow",
+        "name": "Surtling Bow",
+        "price": 3656,
+        "stock": 1,
+        "tier": "Ashlands"
+      }
+    ],
+    "Butcher": [
+      {
+        "prefab": "DeerMeat",
+        "name": "Deer Meat",
+        "price": 2,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "NeckTail",
+        "name": "Neck Tail",
+        "price": 2,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "RawMeat",
+        "name": "Boar Meat",
+        "price": 2,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "BjornMeat",
+        "name": "Bear Meat",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Entrails",
+        "name": "Entrails",
+        "price": 3,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MooseMeat",
+        "name": "Moose Meat",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_Barnacles",
+        "name": "Barnacles",
+        "price": 3,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_TrollMeat",
+        "name": "Troll Meat",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SerpentMeat",
+        "name": "Serpent Meat",
+        "price": 4,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_ChoppedFish",
+        "name": "Prized Sea Cuts",
+        "price": 4,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_ChoppedFineMeat",
+        "name": "Fine Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_ChoppedMeat",
+        "name": "Chopped Meat",
+        "price": 6,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_DrakeHeart",
+        "name": "Drake Heart",
+        "price": 6,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "WolfMeat",
+        "name": "Wolf Meat",
+        "price": 6,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "ChickenMeat",
+        "name": "Chicken Meat",
+        "price": 8,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "LoxMeat",
+        "name": "Lox Meat",
+        "price": 8,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_ChoppedExoticMeat",
+        "name": "Exotic Meat",
+        "price": 9,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BugMeat",
+        "name": "Seeker Meat",
+        "price": 10,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "HareMeat",
+        "name": "Hare Meat",
+        "price": 10,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "AsksvinMeat",
+        "name": "Asksvin Tail",
+        "price": 14,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BoneMawSerpentMeat",
+        "name": "Bonemaw Meat",
+        "price": 14,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VoltureMeat",
+        "name": "Volture Meat",
+        "price": 14,
+        "stock": 20,
+        "tier": "Ashlands"
+      }
+    ],
+    "Carpenter": [
+      {
+        "prefab": "Resin",
+        "name": "Resin",
+        "price": 1,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "Wood",
+        "name": "Wood",
+        "price": 1,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ElderBark",
+        "name": "Ancient Bark",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "FineWood",
+        "name": "Finewood",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "RoundLog",
+        "name": "Corewood",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Blackwood",
+        "name": "Ashwood",
+        "price": 4,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "YggdrasilWood",
+        "name": "Yggdrasil Wood",
+        "price": 5,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Frostwood",
+        "name": "Timberwood",
+        "price": 36,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ShieldWood",
+        "name": "Wood Shield",
+        "price": 36,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ShieldWoodTower",
+        "name": "Wood Tower Shield",
+        "price": 39,
+        "stock": 10,
+        "tier": "BlackForest"
+      }
+    ],
+    "Cook": [
+      {
+        "prefab": "VC_ScrambledEggs",
+        "name": "Scrambled Eggs",
+        "price": 2,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SpiceAndy",
+        "name": "Andhrímnir's Secret Seasoning",
+        "price": 2,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_ForestSkewer",
+        "name": "Forest Skewer",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SpiceBouquetGarni",
+        "name": "Dvergr Bouquet Garni",
+        "price": 3,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "CookedDeerMeat",
+        "name": "Cooked Deer Meat",
+        "price": 4,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "CookedMeat",
+        "name": "Cooked Boar Meat",
+        "price": 4,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "NeckTailGrilled",
+        "name": "Grilled Neck Tail",
+        "price": 4,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "VC_SpiceFrostRub",
+        "name": "Highlands Frosty Rub",
+        "price": 4,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_VolvaInfusion",
+        "name": "Völva's Infusion",
+        "price": 4,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "CookedBjornMeat",
+        "name": "Cooked Bear Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "CookedMooseMeat",
+        "name": "Cooked Moose Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "Sausages",
+        "name": "Sausages",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_Blodpolse",
+        "name": "Blodpølse",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_CookedBirdMeat",
+        "name": "Cooked Fowl Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_CookedTrollMeat",
+        "name": "Cooked Troll Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_NeckSoup",
+        "name": "Neck Soup",
+        "price": 5,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "VC_ShroomSkewer",
+        "name": "Mushroom Skewer",
+        "price": 5,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SerpentMeatCooked",
+        "name": "Cooked Serpent Meat",
+        "price": 6,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_ElivagarTea",
+        "name": "Élivágar Tea",
+        "price": 6,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SigurdOmelette",
+        "name": "Sigurd's Omelette",
+        "price": 6,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_ColdCuredNeck",
+        "name": "Cold-Cured Neck",
+        "price": 7,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_BoarSvid",
+        "name": "Boar Svið",
+        "price": 8,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "VC_DandelionSoup",
+        "name": "Dandelion Soup",
+        "price": 8,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "CookedWolfMeat",
+        "name": "Cooked Wolf Meat",
+        "price": 9,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "MinceMeatSauce",
+        "name": "Minced Meat Sauce",
+        "price": 9,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_DrakeHeartRoast",
+        "name": "Roasted Drake Heart",
+        "price": 9,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_Lefse",
+        "name": "Lefse",
+        "price": 9,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_MyrkvidrSkause",
+        "name": "Myrkviðr Skause",
+        "price": 9,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SauteMushrooms",
+        "name": "Sautéed Mushrooms",
+        "price": 9,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_DeerSvid",
+        "name": "Deer Svið",
+        "price": 10,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_GlazedCarrots",
+        "name": "Honey Glazed Carrots",
+        "price": 10,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SpiceFrostSauce",
+        "name": "Thickening Sauce of the Frozen Depths",
+        "price": 10,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "KaleChipsUncooked",
+        "name": "Raw Kale Chips",
+        "price": 11,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MooseKebab",
+        "name": "Meat In Bread",
+        "price": 11,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "QueensJam",
+        "name": "Queen's Jam",
+        "price": 11,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SmokedMooseMeat",
+        "name": "Smoked Moose Meat",
+        "price": 11,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_Gruel",
+        "name": "Barley Gruel",
+        "price": 11,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_KettleWorms",
+        "name": "Redbeard Clan Kettle Worms",
+        "price": 11,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_NeckStew",
+        "name": "Neck Stew",
+        "price": 11,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "BlackSoup",
+        "name": "Black Soup",
+        "price": 12,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "CookedChickenMeat",
+        "name": "Cooked Chicken Meat",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "CookedLoxMeat",
+        "name": "Cooked Lox Meat",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "DeerStew",
+        "name": "Deer Stew",
+        "price": 12,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "FishCooked",
+        "name": "Cooked Fish",
+        "price": 12,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_PorkRibs",
+        "name": "Pork Ribs",
+        "price": 13,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "CarrotSoup",
+        "name": "Carrot Soup",
+        "price": 14,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "CookedBugMeat",
+        "name": "Cooked Seeker Meat",
+        "price": 14,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "CookedHareMeat",
+        "name": "Cooked Hare Meat",
+        "price": 14,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_BoarStew",
+        "name": "Boar Stew",
+        "price": 14,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_Hvidpolse",
+        "name": "Hvidpølse",
+        "price": 14,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_MushroomSoup",
+        "name": "Mushroom Soup",
+        "price": 14,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_VegetableSoup",
+        "name": "Vegetable Soup",
+        "price": 14,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "BCA_BoiledEgg",
+        "name": "Boiled Egg",
+        "price": 15,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "CookedEgg",
+        "name": "Cooked Egg",
+        "price": 15,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "SerpentStew",
+        "name": "Serpent Stew",
+        "price": 15,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_EctoplasmSoup",
+        "name": "Ectoplasm Soup",
+        "price": 15,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_GlazedTurnips",
+        "name": "Honey Glazed Turnips",
+        "price": 15,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_PerchSteak",
+        "name": "Perch Steak",
+        "price": 15,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_TrollSvid",
+        "name": "Troll Svið",
+        "price": 15,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Eyescream",
+        "name": "Eyescream",
+        "price": 16,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "ShocklateSmoothie",
+        "name": "Muckshake",
+        "price": 16,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "PulledBear",
+        "name": "Pulled Bear",
+        "price": 18,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SmokedFish",
+        "name": "Smoked Fish",
+        "price": 18,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_CrunchySkewer",
+        "name": "Crunchy Seeker Skewer",
+        "price": 18,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_FensalirSkause",
+        "name": "Fensalir Skause",
+        "price": 18,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_PikeFillets",
+        "name": "Pike Fillets",
+        "price": 18,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SerpentSvid",
+        "name": "Serpent Svið",
+        "price": 18,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_SpiceElderblaze",
+        "name": "Elderblaze Dust",
+        "price": 18,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "MeatballsMashedPoteitr",
+        "name": "Meatballs and Poteitr",
+        "price": 19,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_FowlerRagout",
+        "name": "Fowler's Ragout",
+        "price": 19,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_GalgvidrSkause",
+        "name": "Galgviðr Skause",
+        "price": 19,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "CookedAsksvinMeat",
+        "name": "Cooked Asksvin Tail",
+        "price": 20,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "CookedBoneMawSerpentMeat",
+        "name": "Cooked Bonemaw Meat",
+        "price": 20,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "CookedVoltureMeat",
+        "name": "Cooked Volture Meat",
+        "price": 20,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_TrollStew",
+        "name": "Troll Stew",
+        "price": 20,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "WolfMeatSkewer",
+        "name": "Wolf Skewer",
+        "price": 20,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "TurnipStew",
+        "name": "Turnip Stew",
+        "price": 21,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_ChickenDumpling",
+        "name": "Fried Chicken Dumplings",
+        "price": 21,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_FlambeWolfStrips",
+        "name": "Flambéed Wolf Strips",
+        "price": 21,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_VikingStew",
+        "name": "Vikingr Stew",
+        "price": 21,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "BakedPoteitrUncooked",
+        "name": "Unbaked Poteitr",
+        "price": 22,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "OnionSoup",
+        "name": "Onion Soup",
+        "price": 22,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "SealSoup",
+        "name": "Seal Meat Soup",
+        "price": 22,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_Aebleskiver",
+        "name": "Æbleskiver",
+        "price": 22,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_Pottage",
+        "name": "Pottage",
+        "price": 22,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_RootSoup",
+        "name": "Root Soup",
+        "price": 22,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_YdalirSkause",
+        "name": "Ýdalir Skause",
+        "price": 22,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_SmokedBearStew",
+        "name": "Infused Bear Stew",
+        "price": 24,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_BloodyBroth",
+        "name": "Bloody Broth",
+        "price": 25,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_HatchlingSoup",
+        "name": "Hatchling Soup",
+        "price": 25,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_VegetableStew",
+        "name": "Vegetable Stew",
+        "price": 25,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_WolfSvid",
+        "name": "Wolf Svið",
+        "price": 25,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "OvenPancakeUncooked",
+        "name": "Oven Pancake Batter",
+        "price": 26,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_BoneBroth",
+        "name": "Bone Broth",
+        "price": 26,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_RatatoskStew",
+        "name": "Squirrel Stew",
+        "price": 26,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_ShroomChowder",
+        "name": "Mushroom Chowder",
+        "price": 26,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_MagmafishSkewer",
+        "name": "Magmafish Skewer",
+        "price": 27,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_TunaWHerbs",
+        "name": "Tuna With Herbs",
+        "price": 28,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_FishStew",
+        "name": "Fish Stew",
+        "price": 29,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SmokedGoods",
+        "name": "Smoked Goods",
+        "price": 29,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UlvTailStew",
+        "name": "Ulv Tail Stew",
+        "price": 29,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "BloodPudding",
+        "name": "Blood Pudding",
+        "price": 30,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Salad",
+        "name": "Salad",
+        "price": 30,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_IceladerPottage",
+        "name": "Icelander's Pottage",
+        "price": 30,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Pancakes",
+        "name": "Pancakes",
+        "price": 31,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_ChickenStew",
+        "name": "Chicken Stew",
+        "price": 31,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_JomsvikingStew",
+        "name": "Jomsviking Stew",
+        "price": 31,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_MountainHotpot",
+        "name": "Mountaineer Hotpot",
+        "price": 31,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_AmmaStew",
+        "name": "Amma's Hearty Stew",
+        "price": 32,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_ManagarmrChop",
+        "name": "Mánagarmr Chops",
+        "price": 32,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_SessrumnirRagout",
+        "name": "Sessrúmnir's Ragout",
+        "price": 32,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_Surkal",
+        "name": "Dandelion Leaf Surkål",
+        "price": 32,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_VarangianStew",
+        "name": "Varangian Stew",
+        "price": 32,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_FulingInfusion",
+        "name": "Shaman's Infusion",
+        "price": 34,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_JarnvidrSkause",
+        "name": "Járnviðr Skause",
+        "price": 34,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_PerryPorridge",
+        "name": "Perry Porridge",
+        "price": 34,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_FulingLoxStew",
+        "name": "Brukthar’s Tribe Lox Stew",
+        "price": 35,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_GlowingStew",
+        "name": "Glowing Stew",
+        "price": 35,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_CarrionCrowBroth",
+        "name": "Carrion Crow's Broth",
+        "price": 36,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_FulingRootStew",
+        "name": "Tzarnok’s Tribe Root Stew",
+        "price": 36,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_HunterStew",
+        "name": "Hunter's Stew",
+        "price": 36,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_MarinatedBerries",
+        "name": "Iced Marinated Berries",
+        "price": 36,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_WarriorPottage",
+        "name": "Warrior's Pottage",
+        "price": 36,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ScorchingMedley",
+        "name": "Scorching Medley",
+        "price": 38,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SeekerAspic",
+        "name": "Seeker Aspic",
+        "price": 38,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_CreamBastarde",
+        "name": "Cream Bastarde",
+        "price": 38,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_NeckBarleyStew",
+        "name": "Neck-Barley Stew",
+        "price": 38,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_PerryBroth",
+        "name": "Perry Broth",
+        "price": 38,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SerpentChowder",
+        "name": "Serpent Chowder",
+        "price": 38,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SweetPorridge",
+        "name": "Sweet Porridge",
+        "price": 38,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_CrispyPuffers",
+        "name": "Crispy Puffers",
+        "price": 39,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_Krumkakes",
+        "name": "Krumkakes",
+        "price": 39,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_SeaKingStew",
+        "name": "Sækonungr Stew",
+        "price": 40,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_DeepNorthRagout",
+        "name": "Deep North Ragout",
+        "price": 41,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_FishChowder",
+        "name": "Fish Chowder",
+        "price": 41,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_MunarvagrSkause",
+        "name": "Munarvágr Skause",
+        "price": 41,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_PickleSoup",
+        "name": "Pickle Soup",
+        "price": 41,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_Biksemad",
+        "name": "Biksemad",
+        "price": 42,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_Blodplattar",
+        "name": "Blodplättar",
+        "price": 44,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_HuskarlLox",
+        "name": "Húskarl Lox Ribs",
+        "price": 44,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_MushroomStew",
+        "name": "Mushroom Stew",
+        "price": 44,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "FishSoup",
+        "name": "Fish Soup",
+        "price": 45,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FishWraps",
+        "name": "Fish Wraps",
+        "price": 45,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_JormundStew",
+        "name": "Jörmungandr Stew",
+        "price": 45,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_AlfablotStew",
+        "name": "Álfablót Stew",
+        "price": 46,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_HareStew",
+        "name": "Hare Stew",
+        "price": 46,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_Meadnog",
+        "name": "Meadnog",
+        "price": 46,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_DragonAlenog",
+        "name": "Dragon Alenog",
+        "price": 48,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_MimameidrSkause",
+        "name": "Mímameiðr Skause",
+        "price": 48,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_BloodmoonStew",
+        "name": "Bloodmoon Stew",
+        "price": 49,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_JarnbjornStew",
+        "name": "Járnbjörn Stew",
+        "price": 50,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_CaramelizedRoots",
+        "name": "Caramelized Náströnd Roots",
+        "price": 51,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MashedMeat",
+        "name": "Mashed Meat",
+        "price": 52,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_Aebleflaesk",
+        "name": "Æbleflæsk",
+        "price": 52,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_IdunnConfiture",
+        "name": "Iðunn's Confiture",
+        "price": 52,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SmokedVeggies",
+        "name": "Smoked Veggies",
+        "price": 52,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_ShroomDumplings",
+        "name": "Shroom Dumplings",
+        "price": 54,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_TrollAspic",
+        "name": "Troll Aspic",
+        "price": 54,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_JarlSearedMeat",
+        "name": "Jarl's Seared Meat",
+        "price": 55,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_YmirBroth",
+        "name": "Ymir's Broth",
+        "price": 56,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_MagmafishStew",
+        "name": "Magmafish Stew",
+        "price": 58,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_MistyFondue",
+        "name": "Misty Fondue",
+        "price": 58,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_Rommegrot",
+        "name": "Rømmegrøt",
+        "price": 58,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_VigridrSkause",
+        "name": "Vígríðr Skause",
+        "price": 58,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_IcelandicFritters",
+        "name": "Icelandic Fish Fritters",
+        "price": 59,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_LoxSvid",
+        "name": "Lox Svið",
+        "price": 59,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_BonemawStew",
+        "name": "Bonemaw Stew",
+        "price": 60,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_CookedBarnacles",
+        "name": "Cooked Barnacles",
+        "price": 60,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_BonemawChowder",
+        "name": "Bonemaw Chowder",
+        "price": 61,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_LyngbakrChowder",
+        "name": "Lyngbakr Chowder",
+        "price": 61,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_WinghunterPorridge",
+        "name": "Winghunter's Porridge",
+        "price": 61,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "OatmealLingonberryJam",
+        "name": "Oatmeal",
+        "price": 62,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_GrouperPottage",
+        "name": "Grouper Pottage",
+        "price": 62,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_HeavyFishStew",
+        "name": "Heavy Fish Stew",
+        "price": 64,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BCA_MeatSoup",
+        "name": "Meat Soup",
+        "price": 65,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "YggdrasilPorridge",
+        "name": "Yggdrasil Porridge",
+        "price": 66,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BCA_SpicySerpentMeat",
+        "name": "Spicy Serpent Meat",
+        "price": 68,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SpiceTea",
+        "name": "Spice Tea",
+        "price": 68,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_FulingFruitSoup",
+        "name": "Vulgrath’s Tribe Fruit Soup",
+        "price": 69,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_TravellerPorridge",
+        "name": "Traveller's Porridge",
+        "price": 69,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BCA_VeggieSoup",
+        "name": "Veggie Soup",
+        "price": 70,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "FierySvinstew",
+        "name": "Fiery Svinstew",
+        "price": 70,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SpicyMarmalade",
+        "name": "Spicy Marmalade",
+        "price": 72,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_AdventurerPorridge",
+        "name": "Adventurer's Porridge",
+        "price": 72,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_Saehrimnir",
+        "name": "Sæhrímnir",
+        "price": 72,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_AsksvinSvid",
+        "name": "Asksvin Svið",
+        "price": 75,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_Multekrem",
+        "name": "Multekrem",
+        "price": 75,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BCA_TomatoSoup",
+        "name": "Tomato Soup",
+        "price": 78,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_HrodvitnirStewpot",
+        "name": "Hróðvitnir Stewpot",
+        "price": 80,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_LandvidiRootSoup",
+        "name": "Landvidi Root Soup",
+        "price": 80,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "MushroomOmelette",
+        "name": "Mushroom Omelette",
+        "price": 82,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_NjordFavorite",
+        "name": "Njörðr's Favorite",
+        "price": 82,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_Ollebrod",
+        "name": "Øllebrød",
+        "price": 86,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BCA_SpicyMeatPlatter",
+        "name": "Spicy Meat Platter",
+        "price": 88,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "BCA_FishSoup",
+        "name": "Fish Soup",
+        "price": 90,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "SizzlingBerryBroth",
+        "name": "Sizzling Berry Broth",
+        "price": 92,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BCA_ChickenSoup",
+        "name": "Chicken Soup",
+        "price": 95,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_MeatbugRagout",
+        "name": "Meatbug Ragout",
+        "price": 99,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BCA_SpicyMeatSupreme",
+        "name": "Spicy Meat Supreme",
+        "price": 105,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "BCA_SweetNSpicyFish",
+        "name": "Sweet N Spicy Fish",
+        "price": 105,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_GardarikiStew",
+        "name": "Garðaríki Stew",
+        "price": 106,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "MarinatedGreens",
+        "name": "Marinated Greens",
+        "price": 118,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_BraisedBarnacles",
+        "name": "Mead-Braised Barnacles",
+        "price": 120,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_MyrkalfarStew",
+        "name": "Myrkálfar's Fish Stew",
+        "price": 124,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "SparklingShroomshake",
+        "name": "Sparkling Shroomshake",
+        "price": 125,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_KingsOmelette",
+        "name": "King's Omelette",
+        "price": 128,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_RatatoskrDesire",
+        "name": "Ratatoskr's Desire",
+        "price": 135,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_Aeblekage",
+        "name": "Æblekage",
+        "price": 142,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_RegalPorridge",
+        "name": "Regal Porridge",
+        "price": 142,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_HafgufaStew",
+        "name": "Hafgufa Stew",
+        "price": 156,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_SalmonChowder",
+        "name": "Salmon Chowder",
+        "price": 158,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_ChickenBucket",
+        "name": "Crispy Thighs Bucket",
+        "price": 161,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_DvergrMageBroth",
+        "name": "Dvergr Mage Broth",
+        "price": 176,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_YggdrasilStew",
+        "name": "Blazing Yggdrasil Stew",
+        "price": 222,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_VolvaBrew",
+        "name": "Völva's Potent Brew",
+        "price": 256,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_RedbeardStew",
+        "name": "Redbeard Clan Fiery Stew",
+        "price": 298,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_StirFriedVeggies",
+        "name": "Stir-Fried Veggies",
+        "price": 499,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_HaldorTrollStew",
+        "name": "Haldor's Troll Stew",
+        "price": 505,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_RunemasterBrew",
+        "name": "Runemaster's Brew",
+        "price": 505,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_BoozedMeat",
+        "name": "Dvergr Boozed Meat",
+        "price": 562,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_SveigdirMeal",
+        "name": "Sveigðir’s Hall Main Course",
+        "price": 722,
+        "stock": 2,
+        "tier": "Ashlands"
+      }
+    ],
+    "Drinks": [
+      {
+        "prefab": "VC_Blaand",
+        "name": "Blaand",
+        "price": 7,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MeadTasty",
+        "name": "Tasty Mead",
+        "price": 10,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_BeastmasterBlaand",
+        "name": "Beastmaster's Blaand",
+        "price": 10,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SpicedPerry",
+        "name": "Spiced Perry",
+        "price": 15,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_FulingBlaand",
+        "name": "Fuling Blaand",
+        "price": 18,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_CloudberryAle",
+        "name": "Cloudberry Ale",
+        "price": 24,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_FulingBeer",
+        "name": "Fuling Beer",
+        "price": 26,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Lingondricka",
+        "name": "Lingonberry Juice",
+        "price": 38,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_ShroomBeer",
+        "name": "Shroom Beer",
+        "price": 40,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_VineberryAle",
+        "name": "Vineberry Ale",
+        "price": 64,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_SuttungrMead",
+        "name": "Suttungr Mead",
+        "price": 83,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_HeidrunMead",
+        "name": "Heiðrún Mead",
+        "price": 89,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_DvergrMead",
+        "name": "Dvergr Mead",
+        "price": 185,
+        "stock": 5,
+        "tier": "Mistlands"
+      }
+    ],
+    "Farmer": [
+      {
+        "prefab": "BCA_ChiliPepperSeeds",
+        "name": "Chili Pepper Seeds",
+        "price": 2,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "BCA_TomatoSeeds",
+        "name": "Tomato Seeds",
+        "price": 2,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "BeechSeeds",
+        "name": "Beech Seeds",
+        "price": 2,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "Barley",
+        "name": "Barley",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Carrot",
+        "name": "Carrot",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "CarrotSeeds",
+        "name": "Carrot Seeds",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "FirCone",
+        "name": "Fir Cone",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Flax",
+        "name": "Flax",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Kale",
+        "name": "Kale",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "KaleSeeds",
+        "name": "Kale Seeds",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "OatSeeds",
+        "name": "Oat Seeds",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "PineCone",
+        "name": "Pine Cone",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Poteitr",
+        "name": "Poteitr",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_BoneMeal",
+        "name": "Bone Meal",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Turnip",
+        "name": "Turnip",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "TurnipSeeds",
+        "name": "Turnip Seeds",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "Onion",
+        "name": "Onion",
+        "price": 6,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "OnionSeeds",
+        "name": "Onion Seeds",
+        "price": 8,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "MushroomJotunPuffs",
+        "name": "Jotun Puffs",
+        "price": 10,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MushroomMagecap",
+        "name": "Magecap",
+        "price": 10,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "Acorn",
+        "name": "Acorns",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BirchSeeds",
+        "name": "Birch Seeds",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Fiddleheadfern",
+        "name": "Fiddlehead",
+        "price": 14,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "Vineberry",
+        "name": "Vineberry Cluster",
+        "price": 14,
+        "stock": 20,
+        "tier": "Ashlands"
+      }
+    ],
+    "Feasts": [
+      {
+        "prefab": "FeastDeepNorth",
+        "name": "Northern Morning Fare",
+        "price": 54,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "FeastMeadows",
+        "name": "Whole Roasted Meadow Boar",
+        "price": 54,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FeastOceans",
+        "name": "Sailor's Bounty",
+        "price": 120,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FeastSwamps",
+        "name": "Swamp Dweller's Delight",
+        "price": 133,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FeastBlackforest",
+        "name": "Black Forest Buffet Platter",
+        "price": 134,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FeastMountains",
+        "name": "Hearty Mountain Logger's Stew",
+        "price": 166,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "FeastMistlands",
+        "name": "Mushrooms Galore á la Mistlands",
+        "price": 260,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "FeastAshlands",
+        "name": "Ashlands Gourmet Bowl",
+        "price": 287,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "FeastPlains",
+        "name": "Plains Pie Picnic",
+        "price": 370,
+        "stock": 5,
+        "tier": "Plains"
+      }
+    ],
+    "Fisherman": [
+      {
+        "prefab": "FishingBait",
+        "name": "Fishing Bait",
+        "price": 1,
+        "stock": 200,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "FishingBaitForest",
+        "name": "Mossy Fishing Bait",
+        "price": 1,
+        "stock": 200,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FishingBaitCave",
+        "name": "Cold Fishing Bait",
+        "price": 2,
+        "stock": 200,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "FishingBaitDeepNorth",
+        "name": "Frosty Fishing Bait",
+        "price": 2,
+        "stock": 200,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "FishingBaitMistlands",
+        "name": "Misty Fishing Bait",
+        "price": 2,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "FishingBaitOcean",
+        "name": "Heavy Fishing Bait",
+        "price": 2,
+        "stock": 200,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FishingBaitPlains",
+        "name": "Stingy Fishing Bait",
+        "price": 2,
+        "stock": 200,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "FishingBaitSwamp",
+        "name": "Sticky Fishing Bait",
+        "price": 2,
+        "stock": 200,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FishingBaitAshlands",
+        "name": "Hot Fishing Bait",
+        "price": 3,
+        "stock": 200,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "Fish1",
+        "name": "Perch",
+        "price": 6,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "Fish2",
+        "name": "Pike",
+        "price": 8,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "FishRaw",
+        "name": "Raw Fish",
+        "price": 8,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "Fish3",
+        "name": "Tuna",
+        "price": 10,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "Fish5",
+        "name": "Trollfish",
+        "price": 10,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "Fish12",
+        "name": "Pufferfish",
+        "price": 12,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "Fish4_cave",
+        "name": "Tetra",
+        "price": 12,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "Fish6",
+        "name": "Giant Herring",
+        "price": 16,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Fish7",
+        "name": "Grouper",
+        "price": 16,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Fish8",
+        "name": "Coral Cod",
+        "price": 16,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "Fish9",
+        "name": "Anglerfish",
+        "price": 20,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "Fish11",
+        "name": "Magmafish",
+        "price": 26,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "Fish10",
+        "name": "Northern Salmon",
+        "price": 32,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "FishingRod",
+        "name": "Fishing Rod",
+        "price": 100,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "HelmetFishingHat",
+        "name": "Fishing Hat",
+        "price": 234,
+        "stock": 5,
+        "tier": "DeepNorth"
+      }
+    ],
+    "Furtrader": [
+      {
+        "prefab": "DeerHide",
+        "name": "Deer Hide",
+        "price": 3,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "MooseHide",
+        "name": "Moose Hide",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SealHide",
+        "name": "Seal Pelt",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ScaleHide",
+        "name": "Scale Hide",
+        "price": 6,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "TrollHide",
+        "name": "Troll Hide",
+        "price": 6,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "WolfPelt",
+        "name": "Wolf Pelt",
+        "price": 6,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "LoxPelt",
+        "name": "Lox Pelt",
+        "price": 8,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "AskHide",
+        "name": "Asksvin Hide",
+        "price": 10,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BjornHide",
+        "name": "Bear Hide",
+        "price": 10,
+        "stock": 20,
+        "tier": "BlackForest"
+      }
+    ],
+    "Herbalist": [
+      {
+        "prefab": "Dandelion",
+        "name": "Dandelion",
+        "price": 2,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "Mushroom",
+        "name": "Mushroom",
+        "price": 2,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "Raspberry",
+        "name": "Raspberries",
+        "price": 2,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "BCA_ChiliPepper",
+        "name": "Chili Pepper",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "BCA_Tomato",
+        "name": "Tomato",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Blueberries",
+        "name": "Blueberries",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Lingonberry",
+        "name": "Lingonberries",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MushroomBzerker",
+        "name": "Toadstool",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MushroomYellow",
+        "name": "Yellow Mushroom",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Thistle",
+        "name": "Thistle",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_BlueMushroom",
+        "name": "Nótt's Cap",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Cloudberry",
+        "name": "Cloudberries",
+        "price": 8,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MushroomBlue",
+        "name": "Blue Mushroom",
+        "price": 8,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MushroomSmokePuff",
+        "name": "Smoke Puff",
+        "price": 14,
+        "stock": 20,
+        "tier": "Ashlands"
+      }
+    ],
+    "Jeweler": [
+      {
+        "prefab": "Crystal",
+        "name": "Crystal",
+        "price": 8,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "Amber",
+        "name": "Amber",
+        "price": 10,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Thunderstone",
+        "name": "Thunder Stone",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "AmberPearl",
+        "name": "Amber Pearl",
+        "price": 20,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "AncientCoin",
+        "name": "Ancient Coin",
+        "price": 20,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "GemstoneBlue",
+        "name": "Iolite",
+        "price": 26,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "GemstoneGreen",
+        "name": "Jade",
+        "price": 26,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "GemstoneRed",
+        "name": "Bloodstone",
+        "price": 26,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "Ruby",
+        "name": "Ruby",
+        "price": 40,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "SilverNecklace",
+        "name": "Silver Necklace",
+        "price": 60,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "TrinketChitinSwim",
+        "name": "Fins of Destiny",
+        "price": 69,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "AncientGemstoneGreen",
+        "name": "Grimvarn",
+        "price": 110,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "TrinketBronzeHealth",
+        "name": "Heart of the Forest",
+        "price": 116,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "TrinketIronHealth",
+        "name": "Iron Brooch",
+        "price": 181,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "AncientGemstoneOrange",
+        "name": "Solryth",
+        "price": 190,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "TrinketIronStamina",
+        "name": "Nimble Anklet",
+        "price": 212,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "TrinketBronzeStamina",
+        "name": "Bronze Pendant",
+        "price": 248,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "AncientGemstonePurple",
+        "name": "Veydris",
+        "price": 270,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "TrinketBloodGoldHealth",
+        "name": "Neckstabber",
+        "price": 285,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "TrinketSilverDamage",
+        "name": "Wolf Sight",
+        "price": 310,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "TrinketSilverResist",
+        "name": "Crystal Heart",
+        "price": 310,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "AncientGemstoneBlack",
+        "name": "Draumyx",
+        "price": 350,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "TrinketScaleStaminaDamage",
+        "name": "Resounding Shackle",
+        "price": 364,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "TrinketCarapaceEitr",
+        "name": "Pulsating Earrings",
+        "price": 366,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "TrinketBlackDamageHealth",
+        "name": "Bracelets of the Brave",
+        "price": 440,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "TrinketBloodGoldStamina",
+        "name": "Witch Crown",
+        "price": 491,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "TrinketBlackStamina",
+        "name": "Evasion Mantle",
+        "price": 515,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "TrinketFlametalStaminaHealth",
+        "name": "Brimstone",
+        "price": 886,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "TrinketFlametalEitr",
+        "name": "Jörmundling",
+        "price": 1034,
+        "stock": 2,
+        "tier": "Ashlands"
+      }
+    ],
+    "Mage": [
+      {
+        "prefab": "Eitr",
+        "name": "Refined Eitr",
+        "price": 45,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "Demister",
+        "name": "Wisplight",
+        "price": 54,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "CapeAsksvin",
+        "name": "Asksvin Cloak",
+        "price": 144,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "HelmetDNMage",
+        "name": "Headdress of the Caller",
+        "price": 154,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "StaffSpiritCaller",
+        "name": "Spirit Caller",
+        "price": 262,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "StaffFrostOrbs",
+        "name": "Northern Vengeance",
+        "price": 270,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_RavenTablet",
+        "name": "Hrafnagaldr Nótts",
+        "price": 278,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "StaffGreenRoots",
+        "name": "Staff of the Wild",
+        "price": 384,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ArmorDeepNorthMageChest",
+        "name": "Robes of the Caller",
+        "price": 570,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ArmorDeepNorthMagelegs",
+        "name": "Trousers of the Caller",
+        "price": 570,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "StaffOrbofAhri",
+        "name": "Echo Spike",
+        "price": 712,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "StaffLightning",
+        "name": "Dundr",
+        "price": 734,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "StaffThunderBlood",
+        "name": "Lightning Strike",
+        "price": 758,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "StaffClusterbomb",
+        "name": "Staff of Fracturing",
+        "price": 776,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "StaffRedTroll",
+        "name": "Trollstav",
+        "price": 940,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "StaffSkeleton",
+        "name": "Dead Raiser",
+        "price": 956,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "StaffIceShards",
+        "name": "Staff of Frost",
+        "price": 1049,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "HelmetMage_Ashlands",
+        "name": "Hood of Embla",
+        "price": 1072,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "StaffFireball",
+        "name": "Staff of Embers",
+        "price": 1104,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "HelmetMage",
+        "name": "Eitr-weave Hood",
+        "price": 1110,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "StaffShield",
+        "name": "Staff of Protection",
+        "price": 1119,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "CapeFeather",
+        "name": "Feather Cape",
+        "price": 1204,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "CapeDeepNorthMage",
+        "name": "Cape of the Caller",
+        "price": 1222,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "ArmorMageChest",
+        "name": "Eitr-weave Robe",
+        "price": 1454,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "ArmorMageLegs",
+        "name": "Eitr-weave Trousers",
+        "price": 1454,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "ArmorMageLegs_Ashlands",
+        "name": "Trousers of Embla",
+        "price": 1504,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "ArmorMageChest_Ashlands",
+        "name": "Robes of Embla",
+        "price": 2191,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BDS_DvergerStaffFire",
+        "name": "Dverger Staff (Fire)",
+        "price": 4114,
+        "stock": 1,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BDS_DvergerStaffIce",
+        "name": "Dverger Staff (Ice)",
+        "price": 4158,
+        "stock": 1,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BDS_DvergerStaffHeal",
+        "name": "Dverger Staff (Heal)",
+        "price": 4312,
+        "stock": 1,
+        "tier": "Mistlands"
+      }
+    ],
+    "Provisioner": [
+      {
+        "prefab": "BoarJerky",
+        "name": "Boar Jerky",
+        "price": 2,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Torch",
+        "name": "Torch",
+        "price": 2,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_LoxCheese",
+        "name": "Lox Cheese",
+        "price": 2,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_TrollJerky",
+        "name": "Troll Jerky",
+        "price": 2,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_UncuredPork",
+        "name": "Uncured Pork",
+        "price": 2,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_UncuredBoarHam",
+        "name": "Uncured Boar Ham",
+        "price": 3,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_CuredPork",
+        "name": "Cured Pork",
+        "price": 4,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_Skyr",
+        "name": "Skyr",
+        "price": 4,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SmokedBoar",
+        "name": "Eitr-Infused Boar Meat",
+        "price": 4,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "VC_SmokedDeer",
+        "name": "Eitr-Infused Deer Meat",
+        "price": 4,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "VC_SmokedNeck",
+        "name": "Eitr-Infused Neck Tail",
+        "price": 4,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "VC_BoarHam",
+        "name": "Boar Ham",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_Hakarl",
+        "name": "Hákarl",
+        "price": 5,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_SmokedBear",
+        "name": "Eitr-Infused Bear Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SmokedBird",
+        "name": "Eitr-Infused Fowl Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_SmokedKraken",
+        "name": "Eitr-Infused Kraken Tentacle",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SmokedMoose",
+        "name": "Eitr-Infused Moose Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SmokedTroll",
+        "name": "Eitr-Infused Troll Meat",
+        "price": 5,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "WolfJerky",
+        "name": "Wolf Jerky",
+        "price": 5,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_Bacon",
+        "name": "Bacon",
+        "price": 6,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SmokedSerpent",
+        "name": "Eitr-Infused Serpent Meat",
+        "price": 6,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_PickledShrooms",
+        "name": "Pickled Shrooms",
+        "price": 7,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_BogButter",
+        "name": "Bog Butter",
+        "price": 8,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_HareJerky",
+        "name": "Hare Jerky",
+        "price": 8,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_LoxJerky",
+        "name": "Lox Jerky",
+        "price": 8,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SmokedBoarHam",
+        "name": "Eitr-Infused Boar Ham",
+        "price": 8,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SmokedSausages",
+        "name": "Eitr-Infused Sausages",
+        "price": 8,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_UncuredWolfSalami",
+        "name": "Uncured Wolf Salami",
+        "price": 8,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "BCA_Undryed_DeerMeat",
+        "name": "Salted Deer Meat (Material)",
+        "price": 9,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "BCA_Undryed_RawMeat",
+        "name": "Salted Boar Meat (Material)",
+        "price": 9,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SmokedDrakeHeart",
+        "name": "Eitr-Infused Drake Heart",
+        "price": 9,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_SmokedWolf",
+        "name": "Eitr-Infused Wolf Meat",
+        "price": 9,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_BonemawHakarl",
+        "name": "Bonemaw Hákarl",
+        "price": 10,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_Lutefisk",
+        "name": "Lutefisk",
+        "price": 10,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_PickledHerring",
+        "name": "Pickled Herring",
+        "price": 10,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UnfermentedLoxCheese",
+        "name": "Unfermented Lox Cheese",
+        "price": 10,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_PickledEntrails",
+        "name": "Pickled Entrails",
+        "price": 12,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SmokedChicken",
+        "name": "Eitr-infused Chicken Meat",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SmokedFish",
+        "name": "Eitr-Infused Fish",
+        "price": 12,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_SmokedLox",
+        "name": "Eitr-Infused Lox Meat",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_Stockfish",
+        "name": "Stockfish",
+        "price": 12,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_UncuredLoxHam",
+        "name": "Uncured Lox Ham",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_WolfSalami",
+        "name": "Wolf Salami",
+        "price": 12,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_ShroomMead",
+        "name": "Shroom Mead",
+        "price": 13,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "BCA_Undryed_WolfMeat",
+        "name": "Salted Wolf Meat (Material)",
+        "price": 14,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_SmokedHare",
+        "name": "Eitr-Infused Hare Meat",
+        "price": 14,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_SmokedSeeker",
+        "name": "Eitr-Infused Seeker Meat",
+        "price": 14,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_SpicedFishJerky",
+        "name": "Spiced Fish Jerky",
+        "price": 14,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "BCA_Undryed_ChickenMeat",
+        "name": "Salted Chicken Meat (Material)",
+        "price": 16,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BCA_Undryed_Fish",
+        "name": "Salted Fish (Material)",
+        "price": 16,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_PickledVeggies",
+        "name": "Pickled Veggies",
+        "price": 16,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_LoxHam",
+        "name": "Lox Ham",
+        "price": 17,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SmokedWolfSalami",
+        "name": "Eitr-Infused Wolf Salami",
+        "price": 17,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_MorgenJerky",
+        "name": "Morgen Jerky",
+        "price": 18,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "BCA_Undryed_BugMeat",
+        "name": "Salted Bug Meat (Material)",
+        "price": 19,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BCA_Undryed_HareMeat",
+        "name": "Salted Hare Meat (Material)",
+        "price": 19,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_Rakfisk",
+        "name": "Rakfisk",
+        "price": 19,
+        "stock": 20,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_SappedEyes",
+        "name": "Sapped Greydwarf Eyes",
+        "price": 20,
+        "stock": 20,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_SmokedAsksvin",
+        "name": "Eitr-Infused Asksvin Tail",
+        "price": 20,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_SmokedBonemaw",
+        "name": "Eitr-Infused Bonemaw Meat",
+        "price": 20,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_SmokedVolture",
+        "name": "Eitr-Infused Volture Meat",
+        "price": 20,
+        "stock": 20,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UnfermentedSkyr",
+        "name": "Unfermented Skyr",
+        "price": 20,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UnfermentedHakarl",
+        "name": "Unfermented Serpent Meat",
+        "price": 21,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "BCA_Undryed_AsksvinMeat",
+        "name": "Salted Asksvin Meat (Material)",
+        "price": 24,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_SmokedLoxHam",
+        "name": "Eitr-Infused Lox ham",
+        "price": 24,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UncuredMorrpolse",
+        "name": "Uncured Morrpølse",
+        "price": 26,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UnfermentedPickledShrooms",
+        "name": "Unfermented Pickled Shrooms",
+        "price": 34,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_Morrpolse",
+        "name": "Morrpølse",
+        "price": 36,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UnfermentedBonemawHakarl",
+        "name": "Unfermented Bonemaw Meat",
+        "price": 41,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UnfermentedLutefisk",
+        "name": "Unfermented Lutefisk",
+        "price": 45,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UnfermentedPickledHerring",
+        "name": "Unfermented Pickled Herring",
+        "price": 48,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_SmokedMorrpolse",
+        "name": "Eitr-Infused Morrpølse",
+        "price": 49,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_SalmonJerky",
+        "name": "Frosty Salmon Jerky",
+        "price": 51,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_UnfermentedPickledEntrails",
+        "name": "Unfermented Pickled Entrails",
+        "price": 56,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_UnfermentedShroomMead",
+        "name": "Unfermented Shroom Mead",
+        "price": 61,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_PickledBerries",
+        "name": "Pickled Berries",
+        "price": 64,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_UnfermentedBogButter",
+        "name": "Unfermented Bog Butter",
+        "price": 65,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_UnfermentedSpicedPerry",
+        "name": "Unfermented Spiced Perry",
+        "price": 70,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_UnfermentedPickledVeggies",
+        "name": "Unfermented Pickled Veggies",
+        "price": 75,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_UnfermentedRakfisk",
+        "name": "Unfermented Rakfisk",
+        "price": 88,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_UnfermentedSappedEyes",
+        "name": "Unfermented Sapped Greydwarf Eyes",
+        "price": 90,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_UnfermentedShroomBeer",
+        "name": "Unfermented Shroom Beer",
+        "price": 184,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_UnfermentedPickledBerries",
+        "name": "Unfermented Pickled Berries",
+        "price": 295,
+        "stock": 5,
+        "tier": "Ashlands"
+      }
+    ],
+    "Rancher": [
+      {
+        "prefab": "VC_LoxMilk",
+        "name": "Lox Milk",
+        "price": 8,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_Butter",
+        "name": "Butter",
+        "price": 10,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ChickenEgg",
+        "name": "Egg",
+        "price": 12,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "AsksvinEgg",
+        "name": "Asksvin Egg",
+        "price": 26,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VoltureEgg",
+        "name": "Volture Egg",
+        "price": 26,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "OatMilk",
+        "name": "Oat Milk",
+        "price": 38,
+        "stock": 10,
+        "tier": "Plains"
+      }
+    ],
+    "Shipwright": [
+      {
+        "prefab": "BronzeNails",
+        "name": "Bronze Nails",
+        "price": 1,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Resin",
+        "name": "Resin",
+        "price": 1,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "DeerHide",
+        "name": "Deer Hide",
+        "price": 3,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "ElderBark",
+        "name": "Ancient Bark",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "FineWood",
+        "name": "Finewood",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "IronNails",
+        "name": "Iron Nails",
+        "price": 3,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "YggdrasilWood",
+        "name": "Yggdrasil Wood",
+        "price": 5,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "LinenThread",
+        "name": "Linen Thread",
+        "price": 10,
+        "stock": 20,
+        "tier": "Plains"
+      }
+    ],
+    "Tailor": [
+      {
+        "prefab": "ArmorRagsChest",
+        "name": "Rag Tunic",
+        "price": 22,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorRagsLegs",
+        "name": "Rag Trousers",
+        "price": 22,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "CapeDeerHide",
+        "name": "Deer Hide Cape",
+        "price": 38,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "CapeOdin",
+        "name": "Cape of Oden",
+        "price": 46,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "CapeTrollHide",
+        "name": "Troll Hide Cape",
+        "price": 116,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "CapeLox",
+        "name": "Lox Cape",
+        "price": 164,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "CapeWolf",
+        "name": "Wolf Fur Cape",
+        "price": 259,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "CapeLinen",
+        "name": "Linen Cape",
+        "price": 304,
+        "stock": 5,
+        "tier": "Plains"
+      }
+    ],
+    "Tanner": [
+      {
+        "prefab": "LeatherScraps",
+        "name": "Leather Scraps",
+        "price": 3,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "ArmorLeatherChest",
+        "name": "Leather Tunic",
+        "price": 30,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorLeatherLegs",
+        "name": "Leather Trousers",
+        "price": 30,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "HelmetLeather",
+        "name": "Leather Helmet",
+        "price": 30,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorTrollLeatherChest",
+        "name": "Troll Leather Tunic",
+        "price": 41,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorTrollLeatherLegs",
+        "name": "Troll Leather Trousers",
+        "price": 41,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "HelmetOdin",
+        "name": "Hood of Oden",
+        "price": 46,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "HelmetTrollLeather",
+        "name": "Troll Leather Hood",
+        "price": 52,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "HelmetLox",
+        "name": "Lox Fur Hood",
+        "price": 66,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "HelmetCelebration",
+        "name": "Celebratory Cap",
+        "price": 68,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "HelmetBerserkerHood",
+        "name": "Headdress of the Bear",
+        "price": 70,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorBerserkerLegs",
+        "name": "Loincloth of the Bear",
+        "price": 81,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorBerserkerChest",
+        "name": "Patterns of the Bear",
+        "price": 89,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorLoxChest",
+        "name": "Lox Fur Jacket",
+        "price": 96,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArmorLoxLegs",
+        "name": "Lox Fur Trousers",
+        "price": 96,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArmorRootChest",
+        "name": "Root Harnesk",
+        "price": 111,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "ArmorRootLegs",
+        "name": "Root Leggings",
+        "price": 111,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "HelmetRoot",
+        "name": "Root Mask",
+        "price": 119,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "HelmetFenring",
+        "name": "Fenris Hood",
+        "price": 129,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "ArmorFenringChest",
+        "name": "Fenris Coat",
+        "price": 179,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "ArmorFenringLegs",
+        "name": "Fenris Leggings",
+        "price": 179,
+        "stock": 5,
+        "tier": "Mountain"
+      }
+    ],
+    "Tavern": [
+      {
+        "prefab": "VC_Snowballls",
+        "name": "Snowballs",
+        "price": 38,
+        "stock": 10,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "VC_Gravlaks",
+        "name": "Gravlaks",
+        "price": 48,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_WolfWraps",
+        "name": "Wolf Wraps",
+        "price": 54,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_VarangianDagmal",
+        "name": "Varangian Dagmál",
+        "price": 88,
+        "stock": 10,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_Smorrebrod",
+        "name": "Smørrebrød",
+        "price": 89,
+        "stock": 10,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_FruitBowl",
+        "name": "Fruit Bowl",
+        "price": 101,
+        "stock": 5,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "VC_PeasantDagmal",
+        "name": "Peasant Dagmál",
+        "price": 101,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_HotPork",
+        "name": "Hot Pork",
+        "price": 131,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_ColdCuts",
+        "name": "Cold Cuts Board",
+        "price": 144,
+        "stock": 5,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "VC_DvergrDagmal",
+        "name": "Dvergr Dagmál",
+        "price": 266,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "VC_HighlanderDagmal",
+        "name": "Highlander Dagmál",
+        "price": 270,
+        "stock": 5,
+        "tier": "DeepNorth"
+      }
+    ],
+    "Tinker": [
+      {
+        "prefab": "Hammer",
+        "name": "Hammer",
+        "price": 10,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Hoe",
+        "name": "Hoe",
+        "price": 12,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "PickaxeAntler",
+        "name": "Antler Pickaxe",
+        "price": 16,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Tankard",
+        "name": "Tankard",
+        "price": 21,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_MilkinBucket",
+        "name": "Milking Bucket",
+        "price": 24,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "BFP_FineHammer",
+        "name": "Bronze Hammer",
+        "price": 41,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "KnifeButcher",
+        "name": "Butcher Knife",
+        "price": 48,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "VC_Hammer",
+        "name": "Keg Hammer",
+        "price": 50,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Lantern",
+        "name": "Dvergr Lantern",
+        "price": 66,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "Cultivator",
+        "name": "Cultivator",
+        "price": 116,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "PickaxeBronze",
+        "name": "Bronze Pickaxe",
+        "price": 202,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Scythe",
+        "name": "Scythe",
+        "price": 308,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "Shovel",
+        "name": "Snow Shovel",
+        "price": 580,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "PickaxeIron",
+        "name": "Iron Pickaxe",
+        "price": 640,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "PickaxeBlackMetal",
+        "name": "Black Metal Pickaxe",
+        "price": 1898,
+        "stock": 1,
+        "tier": "Plains"
+      }
+    ],
+    "Weaponsmith": [
+      {
+        "prefab": "KnifeCopper",
+        "name": "Copper Knife",
+        "price": 100,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SpearBronze",
+        "name": "Bronze Spear",
+        "price": 130,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SpearCarapace",
+        "name": "Carapace Spear",
+        "price": 161,
+        "stock": 5,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "SwordBronze",
+        "name": "Bronze Sword",
+        "price": 164,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "AxeBronze",
+        "name": "Bronze Axe",
+        "price": 166,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MaceBronze",
+        "name": "Bronze Mace",
+        "price": 170,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "AtgeirBronze",
+        "name": "Bronze Atgeir",
+        "price": 174,
+        "stock": 5,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "SpearWolfFang",
+        "name": "Fang Spear",
+        "price": 189,
+        "stock": 5,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "FistBjornUndeadClaw",
+        "name": "Vilebone Maulclaws",
+        "price": 259,
+        "stock": 5,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "SpearElderbark",
+        "name": "Ancient Bark Spear",
+        "price": 384,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "FistFenrirClaw",
+        "name": "Flesh Rippers",
+        "price": 576,
+        "stock": 2,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "KnifeSilver",
+        "name": "Silver Knife",
+        "price": 580,
+        "stock": 2,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "AxeIron",
+        "name": "Iron Axe",
+        "price": 641,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "SwordIron",
+        "name": "Iron Sword",
+        "price": 642,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MaceIron",
+        "name": "Iron Mace",
+        "price": 645,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MaceNeedle",
+        "name": "Porcupine",
+        "price": 810,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "KnifeBlackMetal",
+        "name": "Black Metal Knife",
+        "price": 831,
+        "stock": 2,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "AtgeirIron",
+        "name": "Iron Atgeir",
+        "price": 961,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "SledgeIron",
+        "name": "Iron Sledge",
+        "price": 1000,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "SpearSplitner",
+        "name": "Splitnir",
+        "price": 1001,
+        "stock": 2,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SwordMistwalker",
+        "name": "Mistwalker",
+        "price": 1058,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "THSwordGold",
+        "name": "Nord Greatsword",
+        "price": 1065,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "KnifeSkollAndHati",
+        "name": "Skoll and Hati",
+        "price": 1081,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "AxeJotunBane",
+        "name": "Jotun Bane",
+        "price": 1134,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "AtgeirHimminAfl",
+        "name": "Himminafl",
+        "price": 1205,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "Battleaxe",
+        "name": "Battleaxe",
+        "price": 1225,
+        "stock": 2,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "SledgeDemolisher",
+        "name": "Demolisher",
+        "price": 1254,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "THSwordKrom",
+        "name": "Krom",
+        "price": 1354,
+        "stock": 2,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "FistGold",
+        "name": "Nord Knucklechains",
+        "price": 1412,
+        "stock": 2,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "AtgeirGold",
+        "name": "Nord Atgeir",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "AxeGold",
+        "name": "Nord Axe",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BattleaxeGold",
+        "name": "Nord Greataxe",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "KnifeGold",
+        "name": "Nord Dagger",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "MaceGold",
+        "name": "Nord Mace",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SledgeGold",
+        "name": "Nord Sledge",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SpearGold",
+        "name": "Nord Spear",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SwordGold",
+        "name": "Nord Sword",
+        "price": 1508,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SwordBlackmetal",
+        "name": "Black Metal Sword",
+        "price": 1574,
+        "stock": 1,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "MaceSilver",
+        "name": "Frostner",
+        "price": 1585,
+        "stock": 1,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "AxeBlackMetal",
+        "name": "Black Metal Axe",
+        "price": 1589,
+        "stock": 1,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BattleaxeSkullSplittur",
+        "name": "Skull Splittur",
+        "price": 1598,
+        "stock": 1,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "BattleaxeCrystal",
+        "name": "Crystal Battleaxe",
+        "price": 1754,
+        "stock": 1,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "SwordNiedhogg",
+        "name": "Nidhögg",
+        "price": 1776,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SpearSplitner_Blood",
+        "name": "Splitnir the Bleeding",
+        "price": 2112,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SpearSplitner_Lightning",
+        "name": "Splitnir the Storming",
+        "price": 2112,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SpearSplitner_Nature",
+        "name": "Splitnir the Primal",
+        "price": 2112,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SwordSilver",
+        "name": "Silver Sword",
+        "price": 2174,
+        "stock": 1,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "AtgeirBlackmetal",
+        "name": "Black Metal Atgeir",
+        "price": 2354,
+        "stock": 1,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "BattleaxeBlackmetal",
+        "name": "Black Metal Battleaxe",
+        "price": 2354,
+        "stock": 1,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "THSwordGold_BloodLightning",
+        "name": "Thunderblood Greatsword",
+        "price": 2389,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "THSwordGold_FrostFire",
+        "name": "Frostfire Greatsword",
+        "price": 2389,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "MaceEldner",
+        "name": "Flametal Mace",
+        "price": 2591,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SwordDyrnwyn",
+        "name": "Dyrnwyn",
+        "price": 2798,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "FistGold_BloodLightning",
+        "name": "Thunderblood Knucklechains",
+        "price": 2822,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "FistGold_FrostFire",
+        "name": "Frostfire Knucklechains",
+        "price": 2822,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "AtgeirGold_BloodLightning",
+        "name": "Thunderblood Atgeir",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "AtgeirGold_FrostFire",
+        "name": "Frostfire Atgeir",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "AxeGold_BloodLightning",
+        "name": "Thunderblood Axe",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "AxeGold_FrostFire",
+        "name": "Frostfire Axe",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BattleaxeGold_BloodLightning",
+        "name": "Thunderblood Greataxe",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "BattleaxeGold_FrostFire",
+        "name": "Frostfire Greataxe",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "KnifeGold_BloodLightning",
+        "name": "Thunderblood Dagger",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "KnifeGold_FrostFire",
+        "name": "Frostfire Dagger",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "MaceGold_BloodLightning",
+        "name": "Thunderblood Mace",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "MaceGold_FrostFire",
+        "name": "Frostfire Mace",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SledgeGold_BloodLightning",
+        "name": "Thunderblood Sledge",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SledgeGold_FrostFire",
+        "name": "Frostfire Sledge",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SpearGold_BloodLightning",
+        "name": "Thunderblood Spear",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SpearGold_FrostFire",
+        "name": "Frostfire Spear",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SwordGold_BloodLightning",
+        "name": "Thunderblood Sword",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SwordGold_FrostFire",
+        "name": "Frostfire Sword",
+        "price": 2942,
+        "stock": 1,
+        "tier": "DeepNorth"
+      },
+      {
+        "prefab": "SwordNiedhoggBlood",
+        "name": "Nidhögg the Bleeding",
+        "price": 3081,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SwordNiedhoggLightning",
+        "name": "Nidhögg the Thundering",
+        "price": 3081,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "SwordNiedhoggNature",
+        "name": "Nidhögg the Primal",
+        "price": 3081,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "AxeBerzerkr",
+        "name": "Berserkir Axes",
+        "price": 3829,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "THSwordSlayer",
+        "name": "Slayer",
+        "price": 4289,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "MaceEldnerBlood",
+        "name": "Bloodgeon",
+        "price": 4375,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "MaceEldnerLightning",
+        "name": "Storm Star",
+        "price": 4375,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "MaceEldnerNature",
+        "name": "Klossen",
+        "price": 4375,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "AxeBerzerkrBlood",
+        "name": "Bleeding Berserkir Axes",
+        "price": 5510,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "AxeBerzerkrLightning",
+        "name": "Thundering Berserkir Axes",
+        "price": 5510,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "AxeBerzerkrNature",
+        "name": "Primal Berserkir Axes",
+        "price": 5510,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "THSwordSlayerBlood",
+        "name": "Brutal Slayer",
+        "price": 7460,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "THSwordSlayerLightning",
+        "name": "Scourging Slayer",
+        "price": 7460,
+        "stock": 1,
+        "tier": "Ashlands"
+      },
+      {
+        "prefab": "THSwordSlayerNature",
+        "name": "Primal Slayer",
+        "price": 7460,
+        "stock": 1,
+        "tier": "Ashlands"
+      }
+    ],
+    "Weaver": [
+      {
+        "prefab": "WolfHairBundle",
+        "name": "Fenris Hair",
+        "price": 4,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "JuteRed",
+        "name": "Red Jute",
+        "price": 6,
+        "stock": 20,
+        "tier": "Mountain"
+      },
+      {
+        "prefab": "JuteBlue",
+        "name": "Blue Jute",
+        "price": 8,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "LinenThread",
+        "name": "Linen Thread",
+        "price": 10,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "NornThread",
+        "name": "Nornathread",
+        "price": 36,
+        "stock": 10,
+        "tier": "DeepNorth"
+      }
+    ],
+    "Architect": [
+      {
+        "prefab": "BronzeNails",
+        "name": "Bronze Nails",
+        "price": 1,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Stone",
+        "name": "Stone",
+        "price": 1,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "BFP_Clay",
+        "name": "Clay",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "BFP_Straw",
+        "name": "Straw",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Grausten",
+        "name": "Grausten",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "IronNails",
+        "name": "Iron Nails",
+        "price": 3,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "BGP_Glass",
+        "name": "Glass",
+        "price": 4,
+        "stock": 20,
+        "tier": "Plains"
+      }
+    ],
+    "Bard": [
+      {
+        "prefab": "VC_TorrablotHorn",
+        "name": "Þórrablót Sacred Horn",
+        "price": 19,
+        "stock": 20,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "VC_BloodmoonHorn",
+        "name": "Bloodmoon Cult Ceremonial Horn",
+        "price": 58,
+        "stock": 10,
+        "tier": "Plains"
+      }
+    ],
+    "Cobbler": [
+      {
+        "prefab": "LeatherScraps",
+        "name": "Leather Scraps",
+        "price": 3,
+        "stock": 20,
+        "tier": "Meadows"
+      },
+      {
+        "prefab": "ArmorRagsLegs",
+        "name": "Rag Trousers",
+        "price": 22,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorLeatherLegs",
+        "name": "Leather Trousers",
+        "price": 30,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorTrollLeatherLegs",
+        "name": "Troll Leather Trousers",
+        "price": 41,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorBerserkerLegs",
+        "name": "Loincloth of the Bear",
+        "price": 81,
+        "stock": 10,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "ArmorLoxLegs",
+        "name": "Lox Fur Trousers",
+        "price": 96,
+        "stock": 10,
+        "tier": "Plains"
+      },
+      {
+        "prefab": "ArmorRootLegs",
+        "name": "Root Leggings",
+        "price": 111,
+        "stock": 5,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "ArmorFenringLegs",
+        "name": "Fenris Leggings",
+        "price": 179,
+        "stock": 5,
+        "tier": "Mountain"
+      }
+    ],
+    "CustomHairstylist": [
+      {
+        "prefab": "BarberKit",
+        "name": "Barber Kit",
+        "price": 100,
+        "stock": 10,
+        "tier": "BlackForest"
+      }
+    ],
+    "Healer": [
+      {
+        "prefab": "MeadHealthMinor",
+        "name": "Minor Healing Mead",
+        "price": 12,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "MeadHealthMedium",
+        "name": "Medium Healing Mead",
+        "price": 13,
+        "stock": 20,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "VC_HerbalRemedy",
+        "name": "Herbal Remedy",
+        "price": 29,
+        "stock": 10,
+        "tier": "Swamp"
+      },
+      {
+        "prefab": "MeadHealthMajor",
+        "name": "Major Healing Mead",
+        "price": 33,
+        "stock": 10,
+        "tier": "Mistlands"
+      },
+      {
+        "prefab": "MeadHealthLingering",
+        "name": "Lingering Healing Mead",
+        "price": 79,
+        "stock": 10,
+        "tier": "Ashlands"
+      }
+    ],
+    "Scribe": [
+      {
+        "prefab": "CandleWick",
+        "name": "Candle Wick",
+        "price": 3,
+        "stock": 20,
+        "tier": "BlackForest"
+      },
+      {
+        "prefab": "Feathers",
+        "name": "Feathers",
+        "price": 3,
+        "stock": 20,
+        "tier": "Plains"
+      }
+    ]
+  }
+}

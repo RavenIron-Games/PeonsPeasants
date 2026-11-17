@@ -1,0 +1,10 @@
+{
+    "name": "PeonsPeasants",
+    "version_number": "0.1.0",
+    "website_url": "https://ravenirongames.com/",
+    "description": "Town NPCs for Valheim: shopkeepers, guildmasters, criers, hirelings and nobles who greet you, go about their work, walk the streets and roads, and keep real shops that sell their trade's goods. Admins can place people by hand.",
+    "dependencies": [
+        "denikson-BepInExPack_Valheim-5.4.2360",
+        "ValheimModding-JsonDotNET-13.0.4"
+    ]
+}

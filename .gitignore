@@ -1,0 +1,30 @@
+# Game and framework assemblies are referenced from libs-Tools, never copied here.
+
+# Build output
+bin/
+obj/
+Tests/bin/
+Tests/obj/
+Tests/out/
+
+# The Unity project tools/build-bodies.sh builds the body bundle in: only its build script, settings and package list are kept.
+# The bakes in Assets/PeonsPeasantsBodies are copied in by the script from the body sources; Build/ duplicates Bundles/ (the kept output).
+unity-project/*
+!unity-project/Assets/
+unity-project/Assets/*
+!unity-project/Assets/Editor/
+!unity-project/ProjectSettings/
+!unity-project/Packages/
+
+# The staged DLL and release zips: rebuilt by `dotnet build -c Release` + `python3 fold-package.py`. The vendor table in HexiumDist/plugins/ is source.
+HexiumDist/plugins/*.dll
+*.zip
+*.zip.tmp
+
+# Editors / OS
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
