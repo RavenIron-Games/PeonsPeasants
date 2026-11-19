@@ -255,7 +255,10 @@ namespace PeonsPeasants.Npcs
         internal List<string> Sells = new List<string>();
     }
 
-    /// <summary>The console commands this mod registers (one list, so the code and the harness agree). None is a cheat command.</summary>
+    /// <summary>
+    /// The console commands this mod registers (one list, so the code and the harness agree). The three the hammer tools run are CHEAT commands (they
+    /// work only with devcommands on); the rest are not. Either way the server checks the admin list on every change.
+    /// </summary>
     internal static class CommandNames
     {
         internal const string Npc = "pp_npc", NpcAt = "pp_npc_at", NpcServer = "pp_npc_server", NpcMotion = "pp_npc_motion";
@@ -263,6 +266,14 @@ namespace PeonsPeasants.Npcs
                               Remove = "pp_remove", Roles = "pp_roles";
 
         internal static readonly string[] All = { Npc, NpcAt, NpcServer, NpcMotion, Place, RemoveAt, EditAt, Set, Here, List, Remove, Roles };
+
+        /// <summary>
+        /// The commands the hammer tools run. Cheat commands: Infinity Hammer's tools need devcommands on anyway, and a cheat command runs only for someone who
+        /// can cheat (the server still checks the admin list on every change).
+        /// </summary>
+        internal static readonly string[] HammerFacing = { Place, RemoveAt, EditAt };
+
+        internal static bool IsCheat(string name) => Array.IndexOf(HammerFacing, name) >= 0;
     }
 
     internal static class HammerTools
@@ -271,6 +282,15 @@ namespace PeonsPeasants.Npcs
         /// <summary>First line of a file this mod owns. Remove it and the file is yours; the mod stops rewriting it.</summary>
         internal const string ManagedMarker = "# Managed by Peons & Peasants";
         internal const string ToolPrefix = "Peon ";
+
+        /// <summary>
+        /// The yaml key the tools sit under: Infinity Hammer's "equipment", and the name of their tab in its Tools menu (Menu, Tools, "peons"). IH also adds a
+        /// key's tools to the BUILD MENU of the piece table of the same name (CustomMenu.AddTools: "_HammerPieceTable" is "hammer", its own item's
+        /// "_InfinityHammerPieceTable" is "infinityhammer"), so 0.1.0's "hammer" put all 53 tools into the normal hammer's build menu, its All tab too.
+        /// No piece table is called "peons": the tools live in the Infinity Hammer's Tools menu and nowhere else. `tool Peon Baker` still finds them (IH
+        /// looks a name up under the held hammer's key, then under every key).
+        /// </summary>
+        internal const string EquipmentKey = "peons";
         internal const string RemoveTool = "Peon remove";
         internal const string EditTool = "Peon edit";
         /// <summary>The remove and edit tools' icons: vanilla items, like every role's.</summary>
@@ -281,6 +301,16 @@ namespace PeonsPeasants.Npcs
         // Everything written into the file is built from a whitelist, never copied from the vendor table or a role name as it stands: Server Devcommands reads
         // the whole file strictly and, on any YAML error, drops EVERY tool in it. Names and icons are letters, digits and spaces (an icon: and _); descriptions
         // sit in |- blocks and hold letters, digits, spaces, commas and full stops; commands hold no ';' (IH splits commands on it) and no keys=.
+
+        /// <summary>The command word of a command line as Infinity Hammer runs it ("pp_place role=Baker x=1" gives "pp_place"); "" for none.</summary>
+        internal static string Verb(string commandLine)
+        {
+            if (string.IsNullOrEmpty(commandLine)) return "";
+            string s = commandLine.Trim();
+            int end = 0;
+            while (end < s.Length && !char.IsWhiteSpace(s[end]) && s[end] != ';') end++;
+            return s.Substring(0, end).ToLowerInvariant();
+        }
 
         /// <summary>Whether a role name can be a tool: letters and digits only (it goes into a tool's name and its command).</summary>
         internal static bool SafeRole(string role)
@@ -330,7 +360,7 @@ namespace PeonsPeasants.Npcs
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { RemoveTool, EditTool };
             sb.Append(ManagedMarker).Append(" - delete this line to take the file over.\n");
             sb.Append("# Peons and Peasants townsfolk tools. Admins only, the server decides every change.\n");
-            sb.Append("hammer:\n");
+            sb.Append(EquipmentKey).Append(":\n");
             if (roles != null)
                 foreach (RoleTool t in roles)
                 {

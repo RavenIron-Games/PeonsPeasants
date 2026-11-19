@@ -855,8 +855,8 @@ Section("placing people: the Infinity Hammer tool file, as Infinity Hammer and S
     var ds = new YamlDotNet.Serialization.DeserializerBuilder().WithNamingConvention(YamlDotNet.Serialization.NamingConventions.CamelCaseNamingConvention.Instance).Build();
     Dictionary<string, List<HammerTool>> parsed = null;
     try { parsed = ds.Deserialize<Dictionary<string, List<HammerTool>>>(yaml); } catch (Exception e) { Console.WriteLine("  YAML: " + e.Message); }
-    Check(parsed != null && parsed.Count == 1 && parsed.ContainsKey("hammer"), "it parses strictly (camelCase, no unknown key) as one 'hammer' list");
-    var list = parsed?["hammer"] ?? new List<HammerTool>();
+    Check(parsed != null && parsed.Count == 1 && parsed.ContainsKey(HammerTools.EquipmentKey), "it parses strictly (camelCase, no unknown key) as one 'peons' list");
+    var list = parsed?[HammerTools.EquipmentKey] ?? new List<HammerTool>();
     Eq(list.Count, placeable.Count + 3, "a tool per role, plus remove and edit, plus the hostile role that is safe ('Quoted'); 'Evil: Role' is left out");
     Check(list.All(t => System.Text.RegularExpressions.Regex.IsMatch(t.Name ?? "", "^[A-Za-z0-9]+( [A-Za-z0-9]+)*$")), "every name is letters and digits with single spaces, nothing leading or trailing");
     Check(list.Select(t => t.Name.ToLowerInvariant()).Distinct().Count() == list.Count, "every name is unique, ignoring case");
@@ -872,6 +872,22 @@ Section("placing people: the Infinity Hammer tool file, as Infinity Hammer and S
     Check(HammerTools.DefinesTool("hammer:\n- name: 'Peon Baker' # mine\n", "peon baker"), "a quoted name with a comment is found");
     Check(!HammerTools.DefinesTool("hammer:\n- description: name: Peon Baker\n", "Peon Baker"), "a 'name:' inside another value is not");
     Check(CommandNames.All.Distinct().Count() == CommandNames.All.Length && CommandNames.All.All(c => c.StartsWith("pp_", StringComparison.Ordinal)), "the commands are all pp_ and all different");
+    // where the tools live (0.1.1): under their own key, so Infinity Hammer puts them in its Tools menu ("peons" tab) and in NO build menu. IH adds a key's
+    // tools to the build menu of the piece table of that name: "hammer" is the normal hammer's (0.1.0's bleed into its All tab), "infinityhammer" IH's own item's.
+    Eq(HammerTools.EquipmentKey, "peons", "the tools' key is 'peons'");
+    // every vanilla piece table (the ObjectDB dump), and Infinity Hammer's own item's
+    foreach (string table in new[] { "_HammerPieceTable", "_HoePieceTable", "_CultivatorPieceTable", "_FeasterPieceTable", "_InfinityHammerPieceTable" })
+    {
+        string equipment = table.TrimStart('_'); if (equipment.EndsWith("PieceTable")) equipment = equipment.Substring(0, equipment.Length - "PieceTable".Length);
+        Check(!string.Equals(equipment, HammerTools.EquipmentKey, StringComparison.OrdinalIgnoreCase), $"no build menu takes them: {table} is '{equipment.ToLowerInvariant()}'");
+    }
+    Check(!yaml.Contains("\nhammer:") && !yaml.StartsWith("hammer:") && !yaml.Contains("\ninfinityhammer:") && yaml.Contains("\npeons:\n"), "the file has only the 'peons' key, never 'hammer' or 'infinityhammer'");
+    Check(list.All(t => CommandNames.IsCheat(HammerTools.Verb(t.Command))), "every tool runs a cheat command (IH's tools need devcommands anyway)");
+    Check(CommandNames.HammerFacing.Length == 3 && CommandNames.HammerFacing.All(c => CommandNames.All.Contains(c)), "the three hammer-facing commands are registered commands");
+    Check(!CommandNames.IsCheat(CommandNames.Here) && !CommandNames.IsCheat(CommandNames.List) && !CommandNames.IsCheat(CommandNames.Roles) && !CommandNames.IsCheat(CommandNames.Set) && !CommandNames.IsCheat(CommandNames.Remove),
+          "pp_here, pp_list, pp_roles, pp_set and pp_remove stay plain commands (they work without devcommands; the server still checks admins)");
+    Eq(HammerTools.Verb("  PP_Place role=Baker x=1"), "pp_place", "the command word is the first word, lower case");
+    Eq(HammerTools.Verb("pp_remove_at;hammer x=1"), "pp_remove_at", "and stops at a ';'");
     var def = new YamlDotNet.Serialization.DeserializerBuilder().Build().Deserialize<Dictionary<string, List<Dictionary<string, object>>>>(HammerTools.DefaultInfinityHammerToolsYaml);
     Check(def.ContainsKey("hammer") && def.ContainsKey("hoe") && HammerTools.DefinesTool(HammerTools.DefaultInfinityHammerToolsYaml, "Pipette") && HammerTools.DefinesTool(HammerTools.DefaultInfinityHammerToolsYaml, "Level"),
           "IH's own default file (seeded when it has none) parses, with its pipettes and its hoe tools");
@@ -884,7 +900,7 @@ Section("placing people: the Infinity Hammer tool file, as Infinity Hammer and S
     File.WriteAllLines(Path.Combine(outDir, "commands.txt"), CommandNames.All);
     var icons = RoleCatalog.AllIcons.Concat(new[] { HammerTools.RemoveIcon, HammerTools.EditIcon }).Distinct().OrderBy(i => i, StringComparer.Ordinal).ToList();
     File.WriteAllLines(Path.Combine(outDir, "icons.txt"), icons);
-    var shippedTools = ds.Deserialize<Dictionary<string, List<HammerTool>>>(shipped)["hammer"];
+    var shippedTools = ds.Deserialize<Dictionary<string, List<HammerTool>>>(shipped)[HammerTools.EquipmentKey];
     Check(shippedTools.All(t => icons.Contains(t.Icon)), "every icon in the shipped tool file is in icons.txt");
     Console.WriteLine($"   wrote {outDir}/{HammerTools.FileName} ({shippedTools.Count} tools), commands.txt ({CommandNames.All.Length}), icons.txt ({icons.Count})");
     if (Environment.GetEnvironmentVariable("PEONS_PRINT_TOOLS") == "1")

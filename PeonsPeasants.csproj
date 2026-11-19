@@ -10,7 +10,7 @@
     <Description>Town NPCs for Valheim: shopkeepers, guildmasters, criers, hirelings, nobles and wanderers, and the shops they keep.</Description>
 
     <!-- ONE source of truth for the version: it flows into the generated PeonsBuild.Version constant that BepInPlugin reads, and the assembly's version. -->
-    <PeonsVersion>0.1.0</PeonsVersion>
+    <PeonsVersion>0.1.1</PeonsVersion>
     <Version>$(PeonsVersion)</Version>
 
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>

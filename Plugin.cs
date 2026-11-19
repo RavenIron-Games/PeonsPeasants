@@ -13,6 +13,7 @@ namespace PeonsPeasants
     [BepInPlugin(Guid, Name, PeonsBuild.Version)]
     [BepInDependency("BetterContinents", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.wubarrk.betterworlds", BepInDependency.DependencyFlags.SoftDependency)]   // MapFolder.cs reads its world folder
+    [BepInDependency("infinity_hammer", BepInDependency.DependencyFlags.SoftDependency)]   // the Peon tools (Npcs/HammerBridge.cs); never a build reference
     [BepInIncompatibility("wubarrk.valtimaonline")]   // that mod carries these same NPCs: both loaded would double every townsperson
     public sealed class Plugin : BaseUnityPlugin
     {

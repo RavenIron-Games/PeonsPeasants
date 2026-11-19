@@ -31,9 +31,9 @@ namespace PeonsPeasants.Npcs
 
         internal static void Register()
         {
-            new Terminal.ConsoleCommand(CommandNames.Place, "role=<role> x=<x> z=<z> [y=] [a=] [name=] [female=0/1] [roam=stand|pace|wander] - places a townsperson (what the Peon hammer tools run). Admins.", Place, isCheat: false);
-            new Terminal.ConsoleCommand(CommandNames.RemoveAt, "x=<x> z=<z> - what the 'Peon remove' hammer tool runs: names the placed person nearest that spot, and removes them on a second use within 6 s. Admins.", RemoveAt, isCheat: false);
-            new Terminal.ConsoleCommand(CommandNames.EditAt, "x=<x> z=<z> - what the 'Peon edit' hammer tool runs: shows the placed person nearest that spot and how to change them. Admins.", args => Send("edit_at", Kv(args)), isCheat: false);
+            new Terminal.ConsoleCommand(CommandNames.Place, "role=<role> x=<x> z=<z> [y=] [a=] [name=] [female=0/1] [roam=stand|pace|wander] - places a townsperson (what the Peon hammer tools run). A cheat command: devcommands on. Admins.", Place, isCheat: true);
+            new Terminal.ConsoleCommand(CommandNames.RemoveAt, "x=<x> z=<z> - what the 'Peon remove' hammer tool runs: names the placed person nearest that spot, and removes them on a second use within 6 s. A cheat command: devcommands on. Admins.", RemoveAt, isCheat: true);
+            new Terminal.ConsoleCommand(CommandNames.EditAt, "x=<x> z=<z> - what the 'Peon edit' hammer tool runs: shows the placed person nearest that spot and how to change them. A cheat command: devcommands on. Admins.", args => Send("edit_at", Kv(args)), isCheat: true);
             new Terminal.ConsoleCommand(CommandNames.Set, "<id> [name=] [role=] [female=0/1] [body=] [roam=stand|pace|wander] - changes a person placed by hand. Admins.", Set, isCheat: false);
             new Terminal.ConsoleCommand(CommandNames.Here, "<role> [name=] [female=0/1] [roam=stand|pace|wander] - places a townsperson where you stand, facing your way. Admins.", Here, isCheat: false);
             new Terminal.ConsoleCommand(CommandNames.List, "[radius | all] - the people placed by hand near you (50 m), or all of them. Admins.", List, isCheat: false);

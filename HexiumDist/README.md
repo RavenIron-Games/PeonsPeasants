@@ -2,7 +2,7 @@
 # 🧑‍🌾 Peons & Peasants
 
 ![PEONS & PEASANTS](https://img.shields.io/badge/PEONS_%26_PEASANTS-TOWNSFOLK_FOR_VALHEIM-c9a227?style=for-the-badge&labelColor=1b1b1b)
-![VERSION](https://img.shields.io/badge/VERSION-0.1.0-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION](https://img.shields.io/badge/VERSION-0.1.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![BOTH SIDES](https://img.shields.io/badge/SERVER_%2B_CLIENT-REQUIRED_ON_BOTH-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 > *The baker was up before the sun. The smith has been hammering since the cock crowed, the crier is three streets over shouting about a lost goat, and somewhere a hireling is checking the edge of a sword he has never once swung in anger. None of them know you are a hero. Most of them would like to sell you something.*
@@ -13,9 +13,9 @@ Shopkeepers, guildmasters, criers, hirelings, nobles and travellers stand at the
 
 ---
 
-![NEW IN 0.1.0](https://img.shields.io/badge/NEW_IN_0.1.0-THE_TOWNS_WAKE_UP-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![NEW IN 0.1.1](https://img.shields.io/badge/NEW_IN_0.1.1-TOOLS_FOR_TOWN_BUILDERS_ONLY-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 
-**First release.**
+**The Peon tools stay in the Infinity Hammer.** In 0.1.0 they spilled into the normal hammer's build menu (its All tab too). Now they live only in the Infinity Hammer's own menu: **Menu → Tools → `peons`**. The townsfolk and shops are unchanged from the first release:
 
 | | Peons & Peasants |
 |---|---|
@@ -36,7 +36,7 @@ Shopkeepers, guildmasters, criers, hirelings, nobles and travellers stand at the
 | 📜 | your world has **no NPC file** | nobody appears by themselves. Place people by hand (see III), or give the world a `peonspeasants-npcs.json` (see IV). |
 | 🌍 | you add an NPC file to a world that has **already been saved** | it is not used: a world takes its NPC file only while it is new. People placed by hand work in any world. |
 | 💾 | you are moving from another mod that ships the same townsfolk | this is a fresh start: its NPCs, shelves and keys are not read. The two cannot be loaded together. |
-| 🔨 | you want the hammer tools | they need **Infinity Hammer** and **Server Devcommands** (devcommands on) on the admin's game. Everything else works without them. |
+| 🔨 | you want the hammer tools | they need **Infinity Hammer** and **Server Devcommands** (devcommands on) on the admin's game, and live in its menu (Menu → Tools → `peons`), never in the normal build menu. Everything else works without them. |
 
 ---
 
@@ -109,7 +109,7 @@ Edit freely: a prefab the game does not know is skipped. `tools/build_vendors.py
 | **`Peon remove`** | place on a person to name them; place on the same person again within 6 s to remove them |
 | **`Peon edit`** | place on a person to see who they are, and the `pp_set` line to change them |
 
-The tools are written to `BepInEx/config/infinity_tools_peonspeasants.yaml` when Infinity Hammer is installed (`Write Hammer Tools`). Delete its first line to take the file over by hand. Infinity Hammer's own pipettes and hoe tools are kept. **Server Devcommands with devcommands on** is needed for Infinity Hammer's tools.
+The tools are written to `BepInEx/config/infinity_tools_peonspeasants.yaml` when Infinity Hammer is installed (`Write Hammer Tools`). Delete its first line to take the file over by hand. Infinity Hammer's own pipettes and hoe tools are kept. **Server Devcommands with devcommands on** is needed for Infinity Hammer's tools. **Where they are:** in the Infinity Hammer's menu, **Menu → Tools → `peons`** (or type `tool Peon Baker`). They never appear in the normal hammer's build menu. The commands they run are cheat commands, and the server refuses anyone who is not an admin.
 
 | Without a hammer (console, F5) | |
 |---|---|
