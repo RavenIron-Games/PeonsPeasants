@@ -18,6 +18,7 @@ unity-project/Assets/*
 
 # The staged DLL and release zips: rebuilt by `dotnet build -c Release` + `python3 fold-package.py`. The vendor table in HexiumDist/plugins/ is source.
 HexiumDist/plugins/*.dll
+HexiumDist/plugins/*.pdb
 *.zip
 *.zip.tmp
 
@@ -28,3 +29,13 @@ HexiumDist/plugins/*.dll
 *.suo
 Thumbs.db
 .DS_Store
+
+# The mark's art takes: renders, plates and review pages are rebuilt by art/blender/*.py; only picked takes are kept (art/concepts/).
+art/marks/render/
+art/marks/render2/
+art/marks/render3/
+art/marks/render4/
+art/marks/runes/
+art/blender/__pycache__/
+art/marks/out/
+art/marks/review/

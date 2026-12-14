@@ -7,6 +7,7 @@ namespace PeonsPeasants
     {
         internal const string NpcSection = "1 NPCs";
         internal const string VendorSection = "2 Vendors";
+        internal const string WindowsSection = "3 Windows";
 
         internal static ConfigEntry<bool> NpcsEnabled;
         internal static ConfigEntry<float> NpcGreetRange;
@@ -19,6 +20,12 @@ namespace PeonsPeasants
         internal static ConfigEntry<int> VendorPurse;
         internal static ConfigEntry<bool> VendorDiagnostics;
         internal static ConfigEntry<bool> WriteHammerTools;
+        internal static ConfigEntry<bool> ShowMarks;
+        internal static ConfigEntry<float> MarkSize;
+        internal static ConfigEntry<float> MarkDistance;
+        internal static ConfigEntry<bool> RuneTwirl;
+        internal static ConfigEntry<float> StoreX;
+        internal static ConfigEntry<float> StoreY;
 
         internal static void Init(ConfigFile cfg)
         {
@@ -40,6 +47,17 @@ namespace PeonsPeasants
                 "When Infinity Hammer is installed on this machine, keep 'infinity_tools_peonspeasants.yaml' in the config folder: a 'Peon <role>' place tool for every " +
                 "role, 'Peon remove' and 'Peon edit' (admins only; the server decides; needs Server Devcommands' devcommands on). Delete the file's first line to take " +
                 "it over and stop the mod rewriting it. Read at start.");
+            ShowMarks = cfg.Bind(NpcSection, "Show Marks", true,
+                "Your own screen: mark a townsperson, with a ring at their feet, when another mod has something for you there (an offer, something ready to hand in, " +
+                "something in progress). Marks are personal: each player sees their own. They hide with the HUD. Off draws none.");
+            MarkSize = cfg.Bind(NpcSection, "Mark Size", 1f,
+                new ConfigDescription("Your own screen: how large the ring at a marked townsperson's feet is drawn (1: as designed).", new AcceptableValueRange<float>(0.5f, 2f)));
+            MarkDistance = cfg.Bind(NpcSection, "Mark Distance", 30f,
+                new ConfigDescription("Your own screen: how far away (metres) a townsperson's mark is drawn. Nobody farther is asked or drawn.", new AcceptableValueRange<float>(5f, 60f)));
+            RuneTwirl = cfg.Bind(NpcSection, "Rune Twirl", true,
+                "Your own screen: the runes that twirl round a marked townsperson. Off keeps the ring at their feet and the glow that rises up them, " +
+                "without the twirl.");
+            RuneTwirl.SettingChanged += (_, __) => Npcs.NpcMarks.Dirty();
             Npcs.NpcMoveConfig.Init(cfg);   // "Move About" and its radii, beside the code that reads them (Npcs/NpcMoveConfig.cs)
 
             Vendors = cfg.Bind(VendorSection, "Town Vendors", true,
@@ -54,6 +72,10 @@ namespace PeonsPeasants
                                       new AcceptableValueRange<int>(0, 1000000)));
             VendorDiagnostics = cfg.Bind(VendorSection, "Vendor Diagnostics", true,
                 "Log each store that opens and closes, and every deal the server settles.");
+            // Menus schema rule 3: where the store window was left, this machine's own (-1: centred). Written once, when a drag is let go
+            // and when the window closes, never every frame.
+            StoreX = cfg.Bind(WindowsSection, "Store X", -1f, "Where the store window was left: its left edge in pixels (-1: centred). Your own, not synced.");
+            StoreY = cfg.Bind(WindowsSection, "Store Y", -1f, "Where the store window was left: its top edge in pixels (-1: centred). Your own, not synced.");
         }
     }
 }

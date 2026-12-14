@@ -17,7 +17,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DEFAULT_SOURCE="/home/rohan/ArchShare/WubarrkCODING/ValheimMods/ValtimaOnline/unity-project/Sources/npc"
+DEFAULT_SOURCE="$HOME/WubarrkCODING/ValheimMods/ValtimaOnline/unity-project/Sources/npc"   # or pass the folder, or set PEONS_BODY_SOURCE
 SRC="${1:-${PEONS_BODY_SOURCE:-$DEFAULT_SOURCE}}"
 CLIP_SOURCE="${PEONS_CLIP_SOURCE:-$SRC/pilot_guard_V2/bake/guard_v2.fbx}"
 PROJ="${PEONS_UNITY_PROJECT:-$ROOT/unity-project}"

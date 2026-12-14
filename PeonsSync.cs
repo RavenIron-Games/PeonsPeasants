@@ -10,7 +10,7 @@ namespace PeonsPeasants
     //   - Every gameplay setting is the SERVER's: a client that joins takes the server's values for as long as it is connected (its own file is
     //     left as it is and comes back at disconnect).
     //   - LOCKED: only the server, or an admin from adminlist.txt, can change a synced value.
-    //   - Local: what is about one player's own screen (the NPC bodies' looks), and each machine's own logs.
+    //   - Local: what is about one player's own screen (the NPC bodies' looks, the marks at their feet), and each machine's own logs.
     //   - The server's cfg is watched: an admin's edit is read at once and reaches every client (Tick, from Plugin.Update).
     internal static class PeonsSync
     {
@@ -18,14 +18,22 @@ namespace PeonsPeasants
         {
             DisplayName = Plugin.Name,
             CurrentVersion = PeonsBuild.Version,
-            ModRequired = false,
+            // REQUIRED, with 0.1.2 as the floor (the owner, 2026-12-14: "012 floor"). A client without the mod, or with 0.1.1 or older, is
+            // refused at the door by ServerSync's version check; a client with it is refused by a server without it (ServerSync works both
+            // ways: libs-Tools PEERINFO-HOLD-AND-SERVERSYNC-FACTS.md). Until 0.1.2 this was false, and a client without the mod got in and saw
+            // nobody, logged "Missing prefab hash" for each townsperson near it, and froze the walkers it came to own (ZNetScene.cs:95-99,
+            // ZDOMan.cs:952-977). The minimum is written out, not left to follow CurrentVersion, so a later version does not raise it unasked.
+            ModRequired = true,
+            MinimumRequiredVersion = "0.1.2",
             IsLocked = true
         };
 
         private static readonly HashSet<string> LocalKeys = new HashSet<string>
         {
             PeonsConfig.NpcSection + "|Meshy Bodies", PeonsConfig.NpcSection + "|Body Turn", PeonsConfig.NpcSection + "|NPC Diagnostics", PeonsConfig.NpcSection + "|Write Hammer Tools",
+            PeonsConfig.NpcSection + "|Show Marks", PeonsConfig.NpcSection + "|Mark Size", PeonsConfig.NpcSection + "|Mark Distance", PeonsConfig.NpcSection + "|Rune Twirl",
             PeonsConfig.VendorSection + "|Vendor Diagnostics",
+            PeonsConfig.WindowsSection + "|Store X", PeonsConfig.WindowsSection + "|Store Y",
         };
 
         internal static bool IsLocal(ConfigDefinition d) => LocalKeys.Contains(d.Section + "|" + d.Key);

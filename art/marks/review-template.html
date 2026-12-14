@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet art-director's contact sheet, firm and clear about what is asked.
+   IDEA: a light table: each subject a row of numbered plates, the verdict stamped beside each.
+   PICTURE: the plates themselves, large, in a native snap scroller per subject.
+   COLOUR and TYPE: ash-black ground, bone text, one heather-violet accent for picks; Cormorant titles, Source Sans body.
+   LAYOUT: title band with the ask and the tally, then one band per subject: plates, prompt, verdicts.
+   Derived 2026-12-08 from the studio's Ninefall batch-1 review page; the script below is that page's, unchanged. */
+/* Dynamic Review Standard v1: dark always, fixed colours (the viewer's light theme is ignored). */
+:root,:root[data-theme]{color-scheme:dark;--bg:#121113;--card:#1c1a1e;--ink:#ece8e1;--mute:#a7a1ab;--line:#2e2b32;--pick:#7a4fb0;--rej:#a3403a;--chg:#a87a1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px)}
+.lede{max-width:68ch;color:var(--mute);margin:.6em 0 0}
+.tally{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-weight:600}
+.tally span b{font-size:22px;margin-right:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.realm{border-top:1px solid var(--line)}
+.realm header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.realm header .slot{color:var(--mute)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 0 6px;scrollbar-width:thin}
+.plate{flex:0 0 min(86vw,620px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.plate img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#000;cursor:zoom-in}
+.wait{display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:#0b0a0c;color:var(--mute);font-style:italic;text-align:center;padding:12px}
+.plate.pending .vs button{opacity:.45;pointer-events:none}
+.plate .meta{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.plate .id{font-weight:600}
+.plate[data-v=pick]{outline:3px solid var(--pick)}.plate[data-v=reject]{opacity:.55}.plate[data-v=change]{outline:3px solid var(--chg)}
+.vs{display:flex;flex-wrap:wrap;gap:8px}
+.vs button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.vs button[aria-pressed=true][data-v=pick]{background:var(--pick);border-color:var(--pick);color:#fff}
+.vs button[aria-pressed=true][data-v=reject]{background:var(--rej);border-color:var(--rej);color:#fff}
+.vs button[aria-pressed=true][data-v=change]{background:var(--chg);border-color:var(--chg);color:#fff}
+.vs button:focus-visible,textarea:focus-visible,.nav button:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+textarea{width:100%;min-height:64px;font:16px "Source Sans 3",sans-serif;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.saved{font-size:13px;color:var(--mute);min-height:1.2em}
+.nav{display:flex;gap:8px;justify-content:flex-end}
+.nav button{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;font-size:20px;cursor:pointer}
+details{margin-top:8px;color:var(--mute)}details p{max-width:80ch}
+.note{font-size:14px;color:var(--mute)}
+.warn{background:#2b2414;border:1px solid var(--chg);padding:10px 14px;border-radius:4px;margin-top:16px;display:none}.warn a{color:var(--ink)}
+.tools{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+#copyout{display:none;margin-top:10px;min-height:160px}
+dialog{border:0;padding:0;background:#000;max-width:96vw;max-height:92vh}dialog img{display:block;max-width:96vw;max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+@media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+@media(max-width:600px){.vs button{flex:1}}
+.desc{margin:4px 0 12px;max-width:72ch;opacity:.85;font-size:15px;line-height:1.5}
+.before{margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--chg);border-radius:6px;padding:14px}
+.before blockquote{margin:0;flex:1 1 320px;font-size:19px;line-height:1.45}.before blockquote small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
+.before img.ref{flex:0 0 min(60vw,230px);width:min(60vw,230px);height:auto;cursor:zoom-in;border:1px solid var(--line);background:#000}
+.before figcaption{flex:1 1 100%;color:var(--mute);font-size:14px}
+.qcard{flex:1 1 auto;max-width:760px}.vs button[aria-pressed=true]:not([data-v=pick]):not([data-v=reject]):not([data-v=change]){background:var(--pick);border-color:var(--pick);color:#fff}
+.plate[data-v]:not([data-v=""]):not([data-v=pick]):not([data-v=reject]):not([data-v=change]){outline:3px solid var(--pick)}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>__TITLE__</h1>
+  <p class="lede">__LEDE__ Three takes each. For every take choose <b>Pick</b>, <b>Reject</b> or <b>Change</b>, and say what to change. Only picked takes move on.</p>
+  <div class="tally" id="tally"></div>
+  <div class="tools"><button type="button" id="copyv">Copy verdicts</button><span class="saved" id="copymsg" role="status"></span></div>
+  <textarea id="copyout" readonly aria-label="Verdicts as text, to paste in the chat"></textarea>
+  <div class="warn" id="warn" role="alert"></div>
+</section>
+<main id="realms"></main>
+<section class="band note">__FOOT__ Modelled by script in Blender, shapes only; how each was made is under each form.</section>
+<dialog id="zoom"><img id="zoomimg" alt=""></dialog>
+<script type="application/json" id="prompts">__PROMPTS__</script>
+<script>
+{
+const REALMS=__SUBJECTS__;
+const SEEDS=[11,23,37], LET=["A","B","C"];
+const PROMPTS=JSON.parse(document.getElementById("prompts").textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={};
+const root=document.getElementById("realms");
+const QUESTION=__QUESTION__;
+root.innerHTML=REALMS.map(([k,name,slot,desc,before,note],ri)=>`
+<section class="band realm" id="${k}">
+ <header><h2>${ri+1}. ${esc(name)}</h2><span class="slot">${esc(slot)}</span></header>${desc?`<p class="desc">${esc(desc)}</p>`:""}${before?`
+ <figure class="before"><blockquote><small>Your words so far</small>${esc(note||"")}</blockquote><img class="ref" src="img/${before}.jpg" alt="An earlier take, for comparison" loading="lazy"><figcaption>An earlier round's take, beside the new ones for comparison. It has no buttons: it already has your verdict. Click it to enlarge.</figcaption></figure>`:""}
+ <div class="strip" id="s-${k}">${SEEDS.map((s,i)=>{const id=`${ri+1}${LET[i]}`,key=`${k}-s${s}`;return`
+  <article class="plate" id="p-${key}" data-key="${key}" data-id="${id}">
+   <img src="img/${key}.jpg" alt="${esc(name)} take ${id}" loading="lazy" data-key="${key}">
+   <div class="meta"><div class="id">Take ${id} <span class="note">seed ${s}</span></div>
+    <div class="vs" role="group" aria-label="Verdict for take ${id}">
+     <button data-v="pick" aria-pressed="false">Pick</button><button data-v="reject" aria-pressed="false">Reject</button><button data-v="change" aria-pressed="false">Change</button></div>
+    <textarea placeholder="What to change, or why (optional)" aria-label="Note for take ${id}"></textarea>
+    <div class="saved"></div></div></article>`}).join("")}</div>
+ <div class="nav"><button data-dir="-1" data-s="s-${k}" aria-label="Previous take">‹</button><button data-dir="1" data-s="s-${k}" aria-label="Next take">›</button></div>
+ <details><summary>How it was made</summary><p>${esc(PROMPTS[k]||"")}</p></details>
+</section>`).join("")+(QUESTION?`
+<section class="band realm" id="question">
+ <header><h2>${REALMS.length+1}. ${esc(QUESTION.t)}</h2><span class="slot">A question, not a picture</span></header><p class="desc">${esc(QUESTION.q)}</p>
+ <div class="strip"><article class="plate qcard" id="p-${QUESTION.k}" data-key="${QUESTION.k}" data-id="Q">
+  <div class="meta"><div class="vs" role="group" aria-label="Your answer">${QUESTION.o.map(([v,l])=>`<button data-v="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join("")}</div>
+   <textarea placeholder="Anything to add (optional)" aria-label="Note for the question"></textarea><div class="saved"></div></div></article></div>
+</section>`:"");
+
+root.querySelectorAll(".plate img").forEach(img=>{
+ const miss=()=>{const p=img.closest(".plate");p.classList.add("pending");const w=document.createElement("div");w.className="wait";w.textContent="Still being made";img.replaceWith(w)};
+ if(img.complete&&img.naturalWidth===0)miss();else img.addEventListener("error",miss,{once:true})});
+const tally=()=>{const v=Object.values(state).map(x=>x.verdict);const n=t=>v.filter(x=>x===t).length;
+ document.getElementById("tally").innerHTML=`<span><span class="dot" style="background:var(--pick)"></span><b>${n("pick")}</b>picked</span><span><span class="dot" style="background:var(--chg)"></span><b>${n("change")}</b>to change</span><span><span class="dot" style="background:var(--rej)"></span><b>${n("reject")}</b>rejected</span><span><b>${__TOTAL__-v.filter(Boolean).length}</b>of __TOTAL__ still open</span>`};
+const paint=key=>{const p=document.getElementById("p-"+key);if(!p)return;const s=state[key]||{};p.dataset.v=s.verdict||"";
+ p.querySelectorAll(".vs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===s.verdict)));
+ const t=p.querySelector("textarea");if(document.activeElement!==t)t.value=s.note||"";};
+tally();
+
+const PAGE_URL=__PAGE_URL__;
+let db=null;const pending={},dirty=new Set();
+const save=key=>{if(!db){dirty.add(key);return}dirty.add(key);const p=document.getElementById("p-"+key),s=state[key]||{};
+ clearTimeout(pending[key]);pending[key]=setTimeout(async()=>{const el=p.querySelector(".saved");el.textContent="Saving…";
+  try{await db.doc("picks/"+key).set({take:key,verdict:s.verdict||"",note:(s.note||"").slice(0,1000),at:new Date().toLocaleString()});el.textContent="Saved";dirty.delete(key);}
+  catch(e){el.textContent="Not saved: "+(e&&e.message?e.message:"storage refused");}},400);};
+
+root.addEventListener("click",e=>{const b=e.target.closest(".vs button");if(b){const key=b.closest(".plate").dataset.key;const s=state[key]=state[key]||{};
+  s.verdict=s.verdict===b.dataset.v?"":b.dataset.v;paint(key);tally();save(key);return}
+ const n=e.target.closest(".nav button");if(n){const s=document.getElementById(n.dataset.s);s.scrollBy({left:Number(n.dataset.dir)*s.clientWidth*0.9})
+  ;return}
+ const img=e.target.closest(".plate img, img.ref");if(img){const d=document.getElementById("zoom");document.getElementById("zoomimg").src=img.src;try{d.showModal()}catch(_){}}});
+root.addEventListener("input",e=>{if(e.target.tagName!=="TEXTAREA")return;const key=e.target.closest(".plate").dataset.key;(state[key]=state[key]||{}).note=e.target.value;save(key)});
+document.getElementById("zoom").addEventListener("click",e=>e.currentTarget.close());
+document.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;if(/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
+ const st=document.activeElement.closest&&document.activeElement.closest(".realm");if(!st)return;const s=st.querySelector(".strip");s.scrollBy({left:(e.key==="ArrowRight"?1:-1)*s.clientWidth*0.9})});
+
+const link=PAGE_URL?` <a href="${PAGE_URL}" target="_blank" rel="noopener">Open the page on claude.ai</a> to save.`:" Open the page from the claude.ai link Claude gave you to save.";
+const warn=cause=>{const w=document.getElementById("warn");w.innerHTML=esc(cause)+link+" Meanwhile use <b>Copy verdicts</b> and paste them in the chat.";w.style.display="block"};
+const ok=()=>{document.getElementById("warn").style.display="none"};
+const timer=setTimeout(()=>warn("The page's storage has not answered after 15 seconds (it can take a minute). Verdicts are not saved yet; they will be once it answers."),15000);
+document.getElementById("copyv").addEventListener("click",async()=>{
+ const lines=[...root.querySelectorAll(".plate")].map(p=>{const s=state[p.dataset.key]||{};return`${p.dataset.id}. ${p.dataset.key}: ${s.verdict||"open"}${s.note?` (${s.note.replace(/\s+/g," ").trim()})`:""}`});
+ const NL=String.fromCharCode(10),text=document.querySelector("h1").textContent+NL+lines.join(NL),out=document.getElementById("copyout"),msg=document.getElementById("copymsg");
+ try{await navigator.clipboard.writeText(text);msg.textContent=`Copied ${lines.length} lines. Paste them in the chat.`;out.style.display="none"}
+ catch(_){out.value=text;out.style.display="block";out.focus();out.select();msg.textContent="Select all in the box below and copy it."}});
+(async()=>{try{db=window.claude&&await window.claude.use("db");}catch(_){db=null}
+ if(!db){clearTimeout(timer);warn("This copy cannot save: it is not the published page on claude.ai (a local file or preview), or you are not signed in.");return}
+ dirty.forEach(save);
+ try{db.collection("picks").onSnapshot(snap=>{clearTimeout(timer);ok();
+   (snap.docs||snap).forEach(d=>{const v=typeof d.data==="function"?d.data():d.data;if(!v||!v.take||dirty.has(v.take))return;
+    state[v.take]={verdict:String(v.verdict||""),note:String(v.note||"")};paint(v.take)});tally()},
+  ()=>{clearTimeout(timer);warn("The page's storage refused to load.")});}catch(_){clearTimeout(timer);warn("The page's storage refused to load.")}})();
+}
+</script>
+</body>
+</html>

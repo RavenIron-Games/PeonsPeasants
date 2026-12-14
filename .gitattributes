@@ -1,0 +1,3 @@
+# The same source gives the same DLL on every machine: the compiler hashes each source file into the PDB (and the DLL names that
+# PDB), and the translation files are embedded as they are. So line endings are LF everywhere, whatever core.autocrlf says.
+* text=auto eol=lf

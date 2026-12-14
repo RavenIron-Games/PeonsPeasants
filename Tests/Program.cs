@@ -5,23 +5,31 @@ using PeonsPeasants.Npcs;
 // street, a pond and a drop. The NPCs are the very RoamWalker the game runs; only the world under them (rays and capsules in the game) is a grid here.
 // Optional checks against a real routes file and NPC file run when PEONS_ROUTES / PEONS_NPCS name them.
 
+// One line per check, starting PASS or FAIL and naming its section, so a design check can cite a line (the design-check skill: "the line must START
+// with PASS"); the last line is the count with its denominator.
 int passed = 0, failed = 0;
+string section = "";
+void Pass(string name) { passed++; Console.WriteLine($"PASS  {section}: {name}"); }
 void Check(bool ok, string name)
 {
-    if (ok) passed++;
-    else { failed++; Console.WriteLine($"  FAIL: {name}"); }
+    if (ok) Pass(name);
+    else { failed++; Console.WriteLine($"FAIL  {section}: {name}"); }
 }
 void Eq<T>(T actual, T expected, string name)
 {
-    if (EqualityComparer<T>.Default.Equals(actual, expected)) passed++;
-    else { failed++; Console.WriteLine($"  FAIL: {name}: got {actual}, expected {expected}"); }
+    if (EqualityComparer<T>.Default.Equals(actual, expected)) Pass(name);
+    else { failed++; Console.WriteLine($"FAIL  {section}: {name}: got {actual}, expected {expected}"); }
 }
 void Near(double actual, double expected, double tolerance, string name)
 {
-    if (Math.Abs(actual - expected) <= tolerance) passed++;
-    else { failed++; Console.WriteLine($"  FAIL: {name}: got {actual}, expected {expected} (+/- {tolerance})"); }
+    if (Math.Abs(actual - expected) <= tolerance) Pass(name);
+    else { failed++; Console.WriteLine($"FAIL  {section}: {name}: got {actual}, expected {expected} (+/- {tolerance})"); }
 }
-void Section(string title) => Console.WriteLine($"-- {title}");
+void Section(string title)
+{
+    section = title.Split(':')[0].Trim();
+    Console.WriteLine($"-- {title}");
+}
 
 // ---- the file's ranges to a radius ------------------------------------------------------------------------------------------------
 Section("a post's home and walking ranges to a kind and a radius");
@@ -943,7 +951,198 @@ Section("placing people: the world's placed file, the nearest pick and the remov
 }
 
 Console.WriteLine();
+// ---- the marks above the townsfolk's heads (0.1.2) -----------------------------------------------------------------------------------
+Section("marks: what an answer draws, which of two wins, who is in range, the ring at the feet, and a source that throws");
+{
+    Eq(MarkRules.Clean(0), 0, "answer 0 draws nothing");
+    Eq(MarkRules.Clean(1), MarkRules.Offer, "answer 1 is an offer");
+    Eq(MarkRules.Clean(2), MarkRules.Ready, "answer 2 is ready to hand in");
+    Eq(MarkRules.Clean(3), MarkRules.InProgress, "answer 3 is in progress");
+    Eq(MarkRules.Clean(4), 0, "answer 4 draws nothing");
+    Eq(MarkRules.Clean(-1), 0, "answer -1 draws nothing");
+    Eq(MarkRules.Clean(int.MaxValue), 0, "a huge answer draws nothing");
+    Eq(MarkRules.Clean(int.MinValue), 0, "a hugely negative answer draws nothing");
+
+    Eq(MarkRules.Stronger(MarkRules.Offer, MarkRules.Ready), MarkRules.Ready, "ready beats an offer");
+    Eq(MarkRules.Stronger(MarkRules.Ready, MarkRules.Offer), MarkRules.Ready, "... whichever source said it first");
+    Eq(MarkRules.Stronger(MarkRules.InProgress, MarkRules.Offer), MarkRules.Offer, "an offer beats in progress");
+    Eq(MarkRules.Stronger(MarkRules.Offer, MarkRules.InProgress), MarkRules.Offer, "... whichever source said it first");
+    Eq(MarkRules.Stronger(MarkRules.InProgress, MarkRules.Ready), MarkRules.Ready, "ready beats in progress");
+    Eq(MarkRules.Stronger(MarkRules.None, MarkRules.InProgress), MarkRules.InProgress, "any mark beats none");
+    Eq(MarkRules.Stronger(MarkRules.InProgress, MarkRules.None), MarkRules.InProgress, "... and none never replaces one");
+    Eq(MarkRules.Stronger(MarkRules.None, MarkRules.None), MarkRules.None, "none and none is none");
+
+    Check(MarkRules.InRange(29f * 29f, 30f, false), "29 m away with the distance at 30 m: asked and drawn");
+    Check(MarkRules.InRange(30f * 30f, 30f, false), "exactly at the distance: drawn");
+    Check(!MarkRules.InRange(31f * 31f, 30f, false), "31 m away, no mark showing: not asked");
+    Check(MarkRules.InRange(31f * 31f, 30f, true), "31 m away with the mark showing: it stays (no flicker at the edge)");
+    Check(!MarkRules.InRange(32.5f * 32.5f, 30f, true), "32.5 m away: a showing mark goes");
+    Check(!MarkRules.InRange(0f, 0f, false), "a distance of 0 draws nobody");
+
+    // the ring at the feet: its size, its slow turn, and when it leans with the ground
+    Near(MarkRules.Scale(1f), 1.0, 0.0001, "Mark Size 1 is the ring as designed");
+    Near(MarkRules.Scale(0.5f), 0.5, 0.0001, "Mark Size 0.5 halves it");
+    Near(MarkRules.Scale(2f), 2.0, 0.0001, "Mark Size 2 doubles it");
+    Near(MarkRules.Scale(0f), 0.1, 0.0001, "a size of nothing is still a tenth, never a ring of no size");
+    Check(MarkRules.RingRadius * 2f > 0.9f && MarkRules.RingRadius * 2f < 1.6f, "the ring is wider than a 1.8 m body's stance and narrower than a doorway");
+    Check(MarkRules.Lift > 0.01f && MarkRules.Lift < 0.1f, "it lies a few centimetres off the ground, not in it and not hovering");
+    Near(MarkRules.Turn(0f, 0f), 0.0, 0.0001, "the turn starts at 0 degrees");
+    Near(MarkRules.Turn(9f, 0f), 90.0, 0.001, "after 9 seconds it has turned a quarter (10 degrees a second)");
+    Near(MarkRules.Turn(36f, 0f), 0.0, 0.001, "after 36 seconds it is round once");
+    Near(MarkRules.Turn(0f, 0.5f), 180.0, 0.001, "a person half way through the phase starts half way round");
+    bool turnOk = true;
+    for (int i = 0; i < 4000; i++) { float d = MarkRules.Turn(i * 1.7f, (i % 97) / 97f); if (d < 0f || d >= 360.0001f) turnOk = false; }
+    Check(turnOk, "the turn is always 0 to 360 degrees, hours into a session too");
+    Check(!MarkRules.Follows(1f), "level ground: the ring lies level (nothing to lean with)");
+    Check(MarkRules.Follows((float)Math.Cos(15 * Math.PI / 180)), "a 15 degree slope: the ring leans with it");
+    Check(MarkRules.Follows((float)Math.Cos(34 * Math.PI / 180)), "a 34 degree slope: still leans");
+    Check(!MarkRules.Follows((float)Math.Cos(36 * Math.PI / 180)), "a 36 degree slope: too steep, the ring lies level");
+    Check(!MarkRules.Follows(0f), "a wall: level");
+    Check(!MarkRules.Follows(-1f), "an overhang: level");
+
+    Eq(MarkRules.Phase("harbourtown.baker"), MarkRules.Phase("harbourtown.baker"), "a person's place in the turn is the same every time");
+    Check(MarkRules.Phase("harbourtown.baker") != MarkRules.Phase("harbourtown.baker.2"), "two neighbours do not turn together");
+    Check(MarkRules.Phase("") >= 0f && MarkRules.Phase("placed.1") < 1f && MarkRules.Phase(null) >= 0f, "the phase is 0 to 1, for an empty or missing id too");
+
+    // the rune mark's light follows the day: 1 by night, DayBoost at noon, the game's own sun curve between
+    Near(MarkRules.Daylight(0.5f), 1, 0.0001, "noon: all of the day's light");
+    Near(MarkRules.Daylight(0f), 0, 0.0001, "midnight: none");
+    Near(MarkRules.Daylight(0.25f), 0, 0.0001, "sunrise (a quarter of the day): none yet");
+    Near(MarkRules.Daylight(0.75f), 0, 0.0001, "sunset: none any more");
+    Near(MarkRules.Daylight(0.9f), 0, 0.0001, "late evening: none");
+    Near(MarkRules.Daylight(0.375f), Math.Sqrt(0.5), 0.0001, "mid morning: the game's own curve, sqrt(1 - |f - 0.5| / 0.25)");
+    Near(MarkRules.Daylight(0.625f), MarkRules.Daylight(0.375f), 0.0001, "mid afternoon is as light as mid morning");
+    Near(MarkRules.LightGain(0f), 1, 0.0001, "by night the tints are the mod's own night values");
+    Near(MarkRules.LightGain(0.5f), MarkRules.DayBoost, 0.0001, "at noon they are multiplied by DayBoost");
+    Check(MarkRules.DayBoost > 1f && MarkRules.DayBoost <= 1.5f, "DayBoost stays under 1.5, where the gold burnt in the game's bloom");
+    Check(MarkRules.LightGain(0.3f) > 1f && MarkRules.LightGain(0.3f) < MarkRules.DayBoost, "in the morning it is between the two");
+
+    // who gets a twirl: the eight marked people nearest the player; two heads within 15 m, one beyond
+    Eq(MarkRules.TwirlHeads(4f * 4f, float.MaxValue, 0), 2, "a marked person 4 m away, nobody else: both heads");
+    Eq(MarkRules.TwirlHeads(15f * 15f, float.MaxValue, 0), 2, "at exactly 15 m: still both");
+    Eq(MarkRules.TwirlHeads(20f * 20f, float.MaxValue, 3), 1, "at 20 m: one head");
+    Eq(MarkRules.TwirlHeads(20f * 20f, 12f * 12f, 3), 0, "at 20 m when the eighth nearest is at 12 m: the ring alone");
+    Eq(MarkRules.TwirlHeads(12f * 12f, 12f * 12f, 7), 2, "the eighth nearest itself: a twirl");
+    Eq(MarkRules.TwirlHeads(12f * 12f, 12f * 12f, MarkRules.TwirlCap), 0, "a ninth at the very same distance as the eighth: the ring alone (the cap is the cap)");
+    int given = 0;
+    for (int i = 0; i < 30; i++) if (MarkRules.TwirlHeads((2f + i) * (2f + i), 9f * 9f, given) > 0) given++;
+    Eq(given, MarkRules.TwirlCap, "of thirty marked people in a row, eight get a twirl");
+    Eq(MarkRules.TwirlCap, 8, "the cap is eight");
+
+    // the twirl cap's sort (MarkRules.SortAscending, 2026-12-13): the same order as Array.Sort on random sets, ties and float.MaxValue included
+    {
+        var rng = new Random(20261213);
+        int same = 0, sets = 400;
+        for (int s = 0; s < sets; s++)
+        {
+            int n = rng.Next(0, 48), extra = rng.Next(0, 5);
+            var a = new float[n + extra];
+            for (int i = 0; i < a.Length; i++)
+            {
+                int pick = rng.Next(0, 10);
+                a[i] = pick == 0 ? float.MaxValue : pick < 4 ? rng.Next(0, 6) * 4f : (float)(rng.NextDouble() * 900.0);     // many ties on purpose
+            }
+            var b = (float[])a.Clone();
+            MarkRules.SortAscending(a, n);
+            Array.Sort(b, 0, n);
+            bool eq = true;
+            for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) eq = false;          // beyond n: both left untouched
+            if (eq) same++;
+        }
+        Eq(same, sets, "the twirl cap's sort: the same order as Array.Sort on 400 random sets (ties and float.MaxValue included), and nothing beyond count moved");
+        var empty = new float[0];
+        MarkRules.SortAscending(empty, 0);
+        var one = new[] { 5f };
+        MarkRules.SortAscending(one, 1);
+        Eq(one[0], 5f, "the twirl cap's sort: an empty set and a set of one are left as they are");
+    }
+
+    // a source that answers
+    var good = new MarkSource(id => id == "a" ? 2 : id == "b" ? 7 : 0);
+    Eq(good.Answer("a", out int k), MarkAsk.Answered, "a source that answers is Answered");
+    Eq(k, MarkRules.Ready, "... with its mark");
+    good.Answer("b", out k);
+    Eq(k, 0, "an answer outside 0 to 3 is cleaned to nothing");
+    Eq(good.Faults, 0, "no fault counted");
+
+    // a source that throws: said once, counted, dropped at the limit, never called again
+    int calls = 0;
+    var bad = new MarkSource(id => { calls++; throw new InvalidOperationException("broken handler"); });
+    Eq(bad.Answer("a", out k), MarkAsk.FirstFault, "the first throw is reported (the log says so once)");
+    Eq(k, 0, "... and draws nothing");
+    for (int i = 2; i < MarkRules.FaultLimit; i++) Eq(bad.Answer("a", out k), MarkAsk.Fault, $"throw {i} is counted in silence");
+    Eq(bad.Answer("a", out k), MarkAsk.Dropped, $"throw {MarkRules.FaultLimit} drops the source (said once)");
+    Check(bad.Dropped, "it is marked dropped");
+    Eq(calls, MarkRules.FaultLimit, $"it was called {MarkRules.FaultLimit} times in all");
+    Eq(bad.Answer("a", out k), MarkAsk.Silent, "after that it is not asked");
+    Eq(bad.Answer("b", out k), MarkAsk.Silent, "... for anyone");
+    Eq(calls, MarkRules.FaultLimit, "and its delegate is never called again");
+    Check(bad.LastFault is InvalidOperationException, "the last fault is kept for the log line");
+
+    // a source that throws for one person only still answers for the others, until it has thrown the limit
+    var patchy = new MarkSource(id => id == "x" ? throw new ArgumentException("x") : 1);
+    patchy.Answer("x", out k);
+    Eq(patchy.Answer("a", out k), MarkAsk.Answered, "a source that threw once still answers for another person");
+    Eq(k, MarkRules.Offer, "... with that person's mark");
+    Eq(new MarkSource(null).Answer("a", out k), MarkAsk.Silent, "no delegate at all: silent, no mark, no throw");
+
+    // asking allocates nothing (the answer is a lookup the other mod keeps; ours adds no garbage to it)
+    var table = new Dictionary<string, int> { ["a"] = 1, ["b"] = 2 };
+    var lookup = new MarkSource(id => table.TryGetValue(id, out int v) ? v : 0);
+    lookup.Answer("a", out k);
+    long before = GC.GetAllocatedBytesForCurrentThread();
+    int sum = 0;
+    for (int i = 0; i < 20000; i++) { lookup.Answer((i & 1) == 0 ? "a" : "b", out k); sum += MarkRules.Stronger(k, MarkRules.InProgress); sum += MarkRules.InRange(i, 30f, (i & 2) == 0) ? 1 : 0; }
+    long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+    Eq(allocated, 0L, "20,000 askings, comparisons and range tests allocate 0 bytes");
+    Check(sum > 0, "(the loop ran)");
+}
+
+// ---- what a quest mod is told about the townsfolk (0.1.2, QuestingQuestAPI) -----------------------------------------------------------
+Section("quest givers: the people as the contract's JSON, and when the server believes where a walker is");
+{
+    Eq(QuestLinkRules.PeopleJson(new List<GiverRow>()), "[]", "nobody is an empty array");
+    Eq(QuestLinkRules.PeopleJson(null), "[]", "no table at all is an empty array too");
+    var rows = new List<GiverRow>
+    {
+        new GiverRow { Id = "harbourtown.baker", Role = "Baker", Town = "harbourtown", Name = "Aslak", X = 1210.5f, Y = 32.049f, Z = -332f },
+        new GiverRow { Id = "placed.3", Role = "TownCrier", Town = "", Name = "Bj\u00f6rn \"the Loud\" \\ Olafsson\n", X = -0.004f, Y = float.NaN, Z = 1e7f },
+    };
+    string json = QuestLinkRules.PeopleJson(rows);
+    Eq(json.Split(new[] { "},{" }, StringSplitOptions.None).Length, 2, "two people are two objects");
+    Check(json.StartsWith("[{\"id\":\"harbourtown.baker\",\"role\":\"Baker\",\"town\":\"harbourtown\",\"name\":\"Aslak\",\"x\":1210.5,\"y\":32.05,\"z\":-332}"),
+          "the first person, field for field in the contract's order, numbers with a point and two places at most");
+    Check(json.Contains("\"town\":\"\""), "a person placed outside any town has an empty town");
+    Check(json.Contains("Bj\u00f6rn \\\"the Loud\\\" \\\\ Olafsson\\u000a"), "a quote, a backslash and a line break in a name are escaped; other letters stay as they are");
+    Check(json.Contains("\"x\":0,\"y\":0,\"z\":10000000"), "a number that is not one is written 0, minus nothing is 0, a large one has no exponent");
+    var back = NpcJson.Parse(json) as List<object>;
+    Check(back != null && back.Count == 2, "the document reads back as an array of two (the mod's own JSON reader)");
+    var second = back != null && back.Count == 2 ? back[1] as Dictionary<string, object> : null;
+    Eq(second != null ? second["name"] as string : null, rows[1].Name, "the awkward name reads back exactly as it was");
+    var saved = System.Globalization.CultureInfo.CurrentCulture;
+    System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("de-DE");
+    Check(QuestLinkRules.PeopleJson(rows).Contains("\"x\":1210.5,"), "on a machine that writes 1210,5 the number still has a point");
+    System.Globalization.CultureInfo.CurrentCulture = saved;
+
+    // where a walker is: believed inside their own roam radius of their home (plus 3 m), else the post is answered
+    Check(QuestLinkRules.BelieveLive(104f, 100f, 100f, 100f, 6f, false), "a shopkeeper 4 m from home with a 6 m radius: where they are");
+    Check(QuestLinkRules.BelieveLive(108.9f, 100f, 100f, 100f, 6f, false), "8.9 m from home (the radius and 3 m of slack): where they are");
+    Check(!QuestLinkRules.BelieveLive(109.2f, 100f, 100f, 100f, 6f, false), "9.2 m from home: their post (nobody carries a giver past their radius)");
+    Check(!QuestLinkRules.BelieveLive(5000f, -3000f, 100f, 100f, 6f, false), "across the map: their post");
+    Check(QuestLinkRules.BelieveLive(102f, 101f, 100f, 100f, 0f, false), "one who stands (no radius) 2.2 m off: where they are");
+    Check(!QuestLinkRules.BelieveLive(104f, 100f, 100f, 100f, 0f, false), "one who stands, 4 m off: their post");
+    Check(!QuestLinkRules.BelieveLive(float.NaN, 100f, 100f, 100f, 40f, false), "a place that is not a number: their post");
+    Check(!QuestLinkRules.BelieveLive(float.PositiveInfinity, 100f, 100f, 100f, 40f, true), "... for a road walker too");
+    Check(QuestLinkRules.BelieveLive(900f, 100f, 100f, 100f, 40f, true), "a road walker far from home: where they are (the quest server's own 50 m rule bounds it)");
+    Check(QuestLinkRules.BelieveLive(180f, 100f, 100f, 100f, 2f, false, true, true), "a street walker 80 m from home but inside their own town: where they are");
+    Check(!QuestLinkRules.BelieveLive(104f, 100f, 100f, 100f, 2f, false, true, false), "a street walker outside their town's bounds, even near home: their post");
+    Eq(QuestLinkRules.PluginId, "wubarrk.questymctreasureface", "the quest mod's plugin id, as its contract names it");
+    Eq(QuestLinkRules.TypeName, "QuestMod.QuestingQuestAPI", "the type behind its door");
+    Eq(QuestLinkRules.ApiVersion, 1, "written against ApiVersion 1");
+}
+
 Console.WriteLine(failed == 0 ? $"all {passed} checks passed" : $"{failed} FAILED, {passed} passed");
+Console.WriteLine($"VERDICT: {(failed == 0 ? "PASS" : "FAIL")}, {failed} failed of {passed + failed} offline checks");
 return failed == 0 ? 0 : 1;
 
 sealed class Liar : IRoamWorld

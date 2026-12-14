@@ -77,8 +77,33 @@ namespace PeonsPeasants
         /// </summary>
         public static Func<NpcRef, string> UseVerb;
 
-        /// <summary>The marker an NPC should show above its head, by id: 0 none, 1 an offer, 2 something ready to hand in, 3 in progress. Read by whoever draws markers.</summary>
-        public static Func<string, int> MarkerFor = _ => 0;
+        // MarkerFor's default, kept so the marks can tell "no mod has plugged in" (nobody is asked at all) from a mod's own delegate. It stands
+        // ABOVE the field that takes it: static fields are set in the order they are written.
+        internal static readonly Func<string, int> NoMarker = _ => 0;
+
+        /// <summary>
+        /// The mark an NPC should show (since 0.1.2 a ring at its feet; nothing floats over a head), by id: 0 none, 1 an offer, 2 something ready to hand in, 3 in progress (any other answer draws
+        /// nothing). Since 0.1.2 Peons &amp; Peasants draws it itself, on each client, for the local player: it asks about the people within the player's
+        /// Mark Distance twice a second, so keep the answer a cheap lookup, and call <see cref="MarkersChanged"/> when your answers change to have
+        /// them drawn at once. An answer that throws draws nothing; a delegate that has thrown five times is asked no more.
+        /// A second mod should not overwrite this field: use <see cref="AddMarkSource"/>.
+        /// </summary>
+        public static Func<string, int> MarkerFor = NoMarker;
+
+        /// <summary>The values <see cref="MarkerFor"/> and a mark source answer with.</summary>
+        public const int MarkNone = MarkRules.None, MarkOffer = MarkRules.Offer, MarkReady = MarkRules.Ready, MarkInProgress = MarkRules.InProgress;
+
+        /// <summary>Tell the marks that your answers have changed (a job was taken, a hand-in became ready): they are asked again on the next frame.</summary>
+        public static void MarkersChanged() => NpcMarks.Dirty();
+
+        /// <summary>
+        /// Adds one more source of marks beside <see cref="MarkerFor"/>, so several mods can mark the townsfolk without overwriting each other. Asked
+        /// like MarkerFor. When sources disagree about a person, ready to hand in wins over an offer, and an offer over in progress.
+        /// </summary>
+        public static void AddMarkSource(Func<string, int> source) => NpcMarks.Add(source);
+
+        /// <summary>Takes a source added with <see cref="AddMarkSource"/> away again.</summary>
+        public static void RemoveMarkSource(Func<string, int> source) => NpcMarks.Remove(source);
 
         // ---- the NPC table, on the server ----------------------------------------------------------------------------------------------
 
@@ -182,17 +207,20 @@ namespace PeonsPeasants
         }
 
         /// <summary>
-        /// Whether something took the interaction: on a shopkeeper the alternate use key opens the store first; then the other mod's handler; then the
-        /// store on the plain use key. False: the NPC says its own line.
+        /// Whether something took the interaction: on a shopkeeper the alternate use key opens the store first; then a quest mod's door (QuestLink);
+        /// then the other mod's handler; then the store on the plain use key. False: the NPC says its own line.
         /// </summary>
         internal static bool Handled(NpcRef npc, bool alt)
         {
             if (alt && PeonsWiring.TryOpenShop(npc)) return true;
+            if (QuestLink.Talk(npc.Id)) return true;        // a quest mod's door (QuestLink): asked before another mod's handler, after the shop's own key
             if (External(npc, alt)) return true;
             return !alt && PeonsWiring.TryOpenShop(npc);
         }
 
-        internal static string Verb(NpcRef npc) => ExternalVerb(npc) ?? (PeonsWiring.Shop(npc) ? "Trade" : null);
+        // 9L: "Trade" in the player's language, from the mod's own lookup (PeonsLocalization.cs), so it reads right even if the game's dictionary
+        // could not be given the mod's words. Another mod's verb is shown as that mod gave it.
+        internal static string Verb(NpcRef npc) => QuestLink.UseVerb(npc.Id) ?? ExternalVerb(npc) ?? (PeonsWiring.Shop(npc) ? PeonsText.L("pp_hover_trade") : null);
 
         internal static string Extra(NpcRef npc)
         {
@@ -206,10 +234,13 @@ namespace PeonsPeasants
                 Plugin.Log?.LogWarning($"[npcs] PeonsNpcs.HoverExtra threw: {e.Message}");
                 extra = null;
             }
-            // another mod has the use key on a shopkeeper: the store is on the alternate use key
-            if (PeonsWiring.Shop(npc) && ExternalVerb(npc) != null)
+            // a quest mod's line comes first (QuestLink; it is already in the player's language)
+            string quest = QuestLink.HoverLine(npc.Id);
+            if (!string.IsNullOrEmpty(quest)) extra = string.IsNullOrEmpty(extra) ? quest : quest + "\n" + extra;
+            // another mod, or a quest, has the use key on a shopkeeper: the store is on the alternate use key
+            if (PeonsWiring.Shop(npc) && (QuestLink.UseVerb(npc.Id) != null || ExternalVerb(npc) != null))
             {
-                const string trade = "[<color=yellow><b>$KEY_AltPlace + $KEY_Use</b></color>] Trade";
+                string trade = "[<color=yellow><b>$KEY_AltPlace + $KEY_Use</b></color>] " + PeonsText.L("pp_hover_trade");
                 extra = string.IsNullOrEmpty(extra) ? trade : extra + "\n" + trade;
             }
             return extra;

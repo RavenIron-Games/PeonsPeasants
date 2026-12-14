@@ -16,6 +16,7 @@ namespace PeonsPeasants.Npcs
     //   pp_npc roam [metres]                   how each stander near you moves about (kind, radius, who owns it, walking or resting)
     //   pp_npc clear                           removes every test NPC
     //   pp_npc status                          the NPC table and the NPC objects in the world
+    //   pp_npc marks                           the marks the townsfolk carry on this screen: sources, how many show, the settings
     //   pp_npc_motion <bundle|valheim> [metres|all]   where the bundle bodies near you take their idle, walk and run (this screen only)
     internal static class NpcCommands
     {
@@ -23,7 +24,7 @@ namespace PeonsPeasants.Npcs
 
         internal static void Register()
         {
-            new Terminal.ConsoleCommand(CommandNames.Npc, "pp_npc spawn [stander|female] [name] | list [metres] | roam [metres] | clear | status (Peons & Peasants' town NPCs, for testing; admins)", Run, isCheat: false);
+            new Terminal.ConsoleCommand(CommandNames.Npc, "pp_npc spawn [stander|female] [name] | list [metres] | roam [metres] | clear | status | marks (Peons & Peasants' town NPCs, for testing; admins)", Run, isCheat: false);
             new Terminal.ConsoleCommand(CommandNames.NpcAt, "pp_npc_at <kind> <x> <y> <z> <yaw> [name]: the server's half of pp_npc spawn", RunAt, isCheat: false, onlyServer: true);
             new Terminal.ConsoleCommand(CommandNames.NpcServer, "pp_npc_server <clear|status>: the server's half of pp_npc clear and status", RunServer, isCheat: false, onlyServer: true);
             new Terminal.ConsoleCommand(CommandNames.NpcMotion, "pp_npc_motion <bundle|valheim> [metres|all]: where the bundle bodies near you take their idle, walk and run (this screen only)", RunMotion, isCheat: false);
@@ -85,8 +86,9 @@ namespace PeonsPeasants.Npcs
                 case "roam": Roam(args); break;
                 case "clear": ToServer(args, "pp_npc_server clear"); break;
                 case "status": ToServer(args, "pp_npc_server status"); break;
+                case "marks": Say(args, NpcMarks.Describe()); Say(args, QuestLink.Describe()); break;       // this screen only: marks are each player's own
                 default:
-                    Say(args, "pp_npc spawn [stander|female] [name] | list [metres] | roam [metres] | clear | status");
+                    Say(args, "pp_npc spawn [stander|female] [name] | list [metres] | roam [metres] | clear | status | marks");
                     break;
             }
         }

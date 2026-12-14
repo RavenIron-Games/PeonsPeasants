@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "repo": "https://github.com/RavenIron-Games/PeonsPeasants",
+  "tag": "v{version}",
+  "plan": {
+    "new_in": [
+      {
+        "id": "marks",
+        "claim": "A townsperson is marked when another mod has something for you there",
+        "visible": true
+      },
+      {
+        "id": "languages",
+        "claim": "The townsfolk speak ten languages",
+        "visible": true
+      },
+      {
+        "id": "mod-makers",
+        "claim": "For mod makers",
+        "visible": false,
+        "why": "an API for other mods: nothing in the game shows it"
+      }
+    ],
+    "windows": [
+      {
+        "id": "store-window",
+        "claim": "Press E on a shopkeeper"
+      }
+    ]
+  },
+  "review": "Approved by the owner on the README-shots review page (2026-12-13): 01, 03 and 04 as taken; 02 sent back \"too bright, tone down in image editor\" and its medium tone picked on the redo page. Client run 20261213-205818, phase R. Retake of 03 and 04 after the store window's Menus schema port (2026-12-14): both approved by the owner on the retake page (03 at 12:29:05 AM, 04 at 12:29:09 AM, no notes), client run 20261213-225333 on DLL 5e1389d2, phase R.",
+  "shots": [
+    {
+      "sha256": "192f7165e9a6aa90e1114a15749688c994f89e9eb59cd71b946c6bcbd37e57fd",
+      "file": "screenshots/01-a-town-with-people.jpg",
+      "kind": "hero",
+      "covers": "hero",
+      "shows": "six townsfolk at their posts on a paved square by day: a cook at a table, a smith, a crier, a noble, a traveller and a hireling, with a cart, a woodpile and two torches",
+      "claim": "Your towns get people. People who work, wander, talk, and keep shops.",
+      "mod_version": "0.1.2",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/peons-autotest/run-autotest.ps1",
+      "dll_sha256": "6684269af4d234c68849504c0cb5e57a3c8dc99bfd5a122ab253a7ed283ba307",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on 6684269a; the diff to 5e1389d2 is the handshake, the store window and its words, none of which this picture shows. Accepted by the owner 2026-12-14 (lead's pop-up)."
+    },
+    {
+      "sha256": "413c5a8ece3af197295866acd6d069b2808b35dc88c41875cea000dc8836778e",
+      "file": "screenshots/02-three-marks.jpg",
+      "kind": "new-in",
+      "covers": "marks",
+      "shows": "three townsfolk side by side on paving by day, each in a ring of runes with runes twirling round them and light rising from the ring: gold, green and grey",
+      "claim": "A townsperson is marked when another mod has something for you there",
+      "edited": "toned down by hand at the owner's word (\"too bright, tone down in image editor\"): a darkening curve, gamma 1.55 and white point 0.90, nothing else changed; the medium of three tones, picked on the redo page",
+      "mod_version": "0.1.2",
+      "game_version": "1.0.32",
+      "date": "2026-12-13",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/peons-autotest/run-autotest.ps1",
+      "dll_sha256": "6684269af4d234c68849504c0cb5e57a3c8dc99bfd5a122ab253a7ed283ba307",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      },
+      "rebuilt_ok": "Taken on 6684269a; the diff to 5e1389d2 is the handshake, the store window and its words, none of which this picture shows. Accepted by the owner 2026-12-14 (lead's pop-up)."
+    },
+    {
+      "sha256": "6cf851a1b9eda5d462bdbef8a0f473e0bab90290950ce9dd2d33358ec0cda1cd",
+      "file": "screenshots/03-the-store-in-german.jpg",
+      "kind": "new-in",
+      "covers": "languages",
+      "shows": "a cook's store window in its gilt frame with every word in German: the cook's wares, stock and prices on the left, what it buys on the right",
+      "claim": "The townsfolk speak ten languages",
+      "mod_version": "0.1.2",
+      "game_version": "1.0.32",
+      "date": "2026-12-14",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/peons-autotest/run-autotest.ps1",
+      "dll_sha256": "5e1389d28bc37142812bec9a09bcea1328e74a1ba618935ab7a1059da4a86480",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    },
+    {
+      "sha256": "2ad521c5ee8563a2a7eabe20eeae4cfca9dae038bd20ce932fb4bf8711cc5f33",
+      "file": "screenshots/04-the-store.jpg",
+      "kind": "window",
+      "covers": "store-window",
+      "shows": "a cook's store window in its gilt frame: wares, stock and prices on the left, the player's goods on the right, the tray of what you get and give below",
+      "claim": "Press E on a shopkeeper",
+      "mod_version": "0.1.2",
+      "game_version": "1.0.32",
+      "date": "2026-12-14",
+      "resolution": "1920x1080",
+      "method": "autotest",
+      "rig": "tools/peons-autotest/run-autotest.ps1",
+      "dll_sha256": "5e1389d28bc37142812bec9a09bcea1328e74a1ba618935ab7a1059da4a86480",
+      "frame": {
+        "overlay": "none",
+        "names": "none",
+        "paths": "none"
+      }
+    }
+  ]
+}

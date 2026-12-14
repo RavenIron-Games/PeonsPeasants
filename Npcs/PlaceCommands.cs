@@ -169,7 +169,7 @@ namespace PeonsPeasants.Npcs
                 if (!admin)
                 {
                     Plugin.Log.LogWarning($"[place] refused {op} from {who}: not an admin");
-                    Answer(sender, false, "Only server admins can place, change or remove townsfolk.", "");
+                    Answer(sender, false, PeonsText.En("pp_wire_admins_only"), "");
                     return;
                 }
                 bool ok;
@@ -183,15 +183,19 @@ namespace PeonsPeasants.Npcs
                     case "edit_at": text = PlacedPeople.EditAt(kv, out ok); break;
                     case "set": text = PlacedPeople.Set(kv, out ok); break;
                     case "list": text = PlacedPeople.List(kv, out ok); break;
-                    default: text = $"Unknown request '{op}'."; ok = false; break;
+                    default: text = PeonsText.En("pp_wire_unknown_request", op); ok = false; break;
                 }
-                if (ok && op != "list" && op != "edit_at") Plugin.Log.LogInfo($"[place] {who}: {text.Split('\n')[0]}");
+                if (ok && op != "list" && op != "edit_at")
+                {
+                    Plugin.Log.LogInfo($"[place] {who}: {text.Split('\n')[0]}");
+                    if (op != "remove_at" || armed.Length == 0) QuestLink.PeopleChanged();      // a quest mod is told the townsfolk changed
+                }
                 Answer(sender, ok, text, armed);
             }
             catch (Exception e)
             {
                 Plugin.Log.LogError($"[place] a {op} request from {sender} failed: {e}");
-                Answer(sender, false, "The server could not do that (see its log).", "");
+                Answer(sender, false, PeonsText.En("pp_wire_server_failed"), "");
             }
         }
 
@@ -229,7 +233,8 @@ namespace PeonsPeasants.Npcs
             ZRoutedRpc.instance.InvokeRoutedRPC(target, AnswerRpc, pkg);
         }
 
-        // the admin's machine: the server's word, on screen and in the console
+        // the admin's machine: the server's word, on screen and in the console. 9L: the server's word is English; the line on screen is put into
+        // the admin's language when it is one of the mod's own (PeonsText.FromWire), and the console prints it as it came, as every command does
         private static void RPC_Answer(long sender, ZPackage pkg)
         {
             try
@@ -245,7 +250,7 @@ namespace PeonsPeasants.Npcs
                 }
                 else if (ok) _armedId = "";
                 string[] lines = text.Split('\n');
-                Say(lines[0]);
+                Say(PeonsText.FromWire(lines[0]));
                 foreach (string line in lines) Print(line);
             }
             catch (Exception e)

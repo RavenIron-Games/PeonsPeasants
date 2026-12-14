@@ -36,7 +36,39 @@ namespace PeonsPeasants.Npcs
         private bool _walkChecked, _walkOk;
 
         internal string Id => _id;
+
+        // the mark the person carries, a ring at their feet (NpcMarks keeps these: which mark shows now, its pooled object while one shows, where
+        // the ring starts in its slow turn, and which way the ground under them faces)
+        internal int MarkKind;
+        internal NpcMarks.Mark Mark;
+        internal float MarkPhase;
+        internal Vector3 MarkUp = Vector3.up;
+        /// <summary>How far the local player is (squared), and how many of the twirl's heads run for this person (NpcMarks.Twirls).</summary>
+        internal float MarkSqr;
+        internal int TwirlHeads;
+        /// <summary>Among the marked people nearest the player (the twirl's cap): they also get the rising motes.</summary>
+        internal bool MarkNear;
+
+        /// <summary>The person's post is on open ground (the world's terrain), not on a floor.</summary>
+        internal bool OnTerrain => _ground == "terrain";
         internal string DisplayName => _title.Length > 0 ? _name + " " + _title : _name;
+
+        // 9L: the name and title as this player reads them. The ZDO holds the English title; it is put into the game's language here, when it is
+        // shown, and again when the language changes (PeonsText.Version). The first name is a name and stays as it is.
+        private string _shownName;
+        private int _shownFor = -1;
+        internal string ShownName
+        {
+            get
+            {
+                if (_shownName == null || _shownFor != PeonsText.Version)
+                {
+                    _shownName = PeonsText.Person(_name, _title, _female);
+                    _shownFor = PeonsText.Version;
+                }
+                return _shownName;
+            }
+        }
 
         private void Awake()
         {
@@ -54,6 +86,7 @@ namespace PeonsPeasants.Npcs
             _family = z.GetString(NpcKeys.Family, "");
             _ground = z.GetString(NpcKeys.Ground, "terrain");
             _female = z.GetBool(NpcKeys.Female, false);
+            MarkPhase = MarkRules.Phase(_id);
         }
 
         private void Start()
@@ -74,7 +107,11 @@ namespace PeonsPeasants.Npcs
                 Plugin.Log.LogInfo($"[npcs] woke: {_id} \"{DisplayName}\" ({_role}, {_town}) at {transform.position}, owner {(_nview != null && _nview.GetZDO() != null ? _nview.GetZDO().GetOwner() : 0)}");
         }
 
-        private void OnDestroy() => Live.Remove(this);
+        private void OnDestroy()
+        {
+            Live.Remove(this);
+            NpcMarks.Forget(this);
+        }
 
         // ---- behaviour, on this client -------------------------------------------------------------------------------------------------
 
@@ -214,10 +251,10 @@ namespace PeonsPeasants.Npcs
             NpcRef me = _id.Length > 0 ? AsRef() : null;
             string extra = me != null ? PeonsNpcs.Extra(me) : null;
             string verb = (me != null ? PeonsNpcs.Verb(me) : null) ?? "$raven_interact";
-            return Localization.instance.Localize(DisplayName + "\n[<color=yellow><b>$KEY_Use</b></color>] " + verb + (string.IsNullOrEmpty(extra) ? "" : "\n" + extra));
+            return Localization.instance.Localize(ShownName + "\n[<color=yellow><b>$KEY_Use</b></color>] " + verb + (string.IsNullOrEmpty(extra) ? "" : "\n" + extra));
         }
 
-        public string GetHoverName() => Localization.instance.Localize(DisplayName);
+        public string GetHoverName() => Localization.instance.Localize(ShownName);
 
         public float GetHoverOffset() => 0f;
 

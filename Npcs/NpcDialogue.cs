@@ -7,25 +7,27 @@ namespace PeonsPeasants.Npcs
     // player goes. Another mod can take over the talking through PeonsNpcs.InteractHandler; these are what an NPC says when nobody has.
     internal static class NpcDialogue
     {
-        private static readonly string[] Greetings = { "Well met.", "Good day to you.", "Greetings, traveller.", "Hail." };
-        private static readonly string[] Farewells = { "Safe travels.", "Fare well.", "Come again." };
+        // 9L: each line is a "pp_" token (PeonsLocalization.cs); the English is there, and the line is said in the player's game language. The family
+        // names are what the NPC file and the ZDO carry ("Textile & leather"): stored text, so they stay English.
+        private static readonly string[] Greetings = { "pp_greet_1", "pp_greet_2", "pp_greet_3", "pp_greet_4" };
+        private static readonly string[] Farewells = { "pp_bye_1", "pp_bye_2", "pp_bye_3" };
 
         private static readonly Dictionary<string, string[]> Talk = new Dictionary<string, string[]>
         {
-            ["Guildmaster"] = new[] { "The guild keeps its doors open to anyone who wants to learn a trade.", "Practice makes the master. Come back when you have earned your title.", "A good name in the guild opens doors across the realm." },
-            ["Metalwork"] = new[] { "Good steel is made, not found. What do you need?", "My forge never cools. Mind the sparks.", "A sharp edge and a sound rivet: that is all a soldier asks." },
-            ["Textile & leather"] = new[] { "Cloth, hides and a steady needle. Have a look.", "The best cloaks come from honest wool.", "Nobody walks far in poor boots." },
-            ["Food & farm"] = new[] { "Fresh and honest. Take what you need.", "The harvest was kind this year.", "A good meal fixes most troubles." },
-            ["Inn & tavern"] = new[] { "Welcome, friend. A bed, a meal, a mug?", "The road is long. Rest a while.", "Keep your voice down and your coin in your purse." },
-            ["Magic & medicine"] = new[] { "Reagents, scrolls and a little patience.", "Magic is mostly study. The rest is nerve.", "Careful with that bottle. It is not for drinking." },
-            ["Healer"] = new[] { "Hold still. You look worse than you feel.", "Peace be with you. Are you hurt?", "Rest and clean water do half the work." },
-            ["Building, tools & sea"] = new[] { "Good work needs good tools.", "A fair wind and a sound hull will carry you far.", "Every road and every ship begins on a map." },
-            ["Money"] = new[] { "Your coin is safe here.", "A fair rate, honestly struck.", "Count it twice. I always do." },
-            ["Services"] = new[] { "At your service, traveller.", "Come back any time. There is always work.", "A word of advice costs nothing." },
-            ["Townsperson"] = new[] { "Fine day for a walk through town.", "Mind the road after dark, if you leave by the gate.", "The bakers are up before the sun, you know.", "I have lived here all my life, and I still find a new lane each year.", "If you are looking for work, ask the criers." },
-            ["Townsfolk"] = new[] { "Hear ye, good people, hear ye!", "Travellers are always welcome here.", "Mind the road after dark." },
-            ["Escort giver"] = new[] { "I need to reach another town, and I would rather not walk alone.", "These roads are not safe. Could you guide me?", "I would pay well for a steady sword." },
-            ["Hireling"] = new[] { "I am for hire, if the price is fair.", "Steady work, steady pay. That is all I ask.", "Tell me where, and I will follow." },
+            ["Guildmaster"] = new[] { "pp_talk_guildmaster_1", "pp_talk_guildmaster_2", "pp_talk_guildmaster_3" },
+            ["Metalwork"] = new[] { "pp_talk_metalwork_1", "pp_talk_metalwork_2", "pp_talk_metalwork_3" },
+            ["Textile & leather"] = new[] { "pp_talk_textile_1", "pp_talk_textile_2", "pp_talk_textile_3" },
+            ["Food & farm"] = new[] { "pp_talk_food_1", "pp_talk_food_2", "pp_talk_food_3" },
+            ["Inn & tavern"] = new[] { "pp_talk_inn_1", "pp_talk_inn_2", "pp_talk_inn_3" },
+            ["Magic & medicine"] = new[] { "pp_talk_magic_1", "pp_talk_magic_2", "pp_talk_magic_3" },
+            ["Healer"] = new[] { "pp_talk_healer_1", "pp_talk_healer_2", "pp_talk_healer_3" },
+            ["Building, tools & sea"] = new[] { "pp_talk_building_1", "pp_talk_building_2", "pp_talk_building_3" },
+            ["Money"] = new[] { "pp_talk_money_1", "pp_talk_money_2", "pp_talk_money_3" },
+            ["Services"] = new[] { "pp_talk_services_1", "pp_talk_services_2", "pp_talk_services_3" },
+            ["Townsperson"] = new[] { "pp_talk_townsperson_1", "pp_talk_townsperson_2", "pp_talk_townsperson_3", "pp_talk_townsperson_4", "pp_talk_townsperson_5" },
+            ["Townsfolk"] = new[] { "pp_talk_townsfolk_1", "pp_talk_townsfolk_2", "pp_talk_townsfolk_3" },
+            ["Escort giver"] = new[] { "pp_talk_escort_1", "pp_talk_escort_2", "pp_talk_escort_3" },
+            ["Hireling"] = new[] { "pp_talk_hireling_1", "pp_talk_hireling_2", "pp_talk_hireling_3" },
         };
 
         private static string Pick(string[] lines, string id, int salt) => lines[(int)((Hash(id) + (uint)salt) % (uint)lines.Length)];
@@ -37,8 +39,11 @@ namespace PeonsPeasants.Npcs
             return h;
         }
 
-        internal static string Greeting(string id) => Pick(Greetings, id, 0);
-        internal static string Farewell(string id) => Pick(Farewells, id, 0);
+        // the token of the line an NPC says (which line is the same as before 9L: chosen from the id), and the line in the player's language
+        internal static string GreetingKey(string id) => Pick(Greetings, id, 0);
+        internal static string FarewellKey(string id) => Pick(Farewells, id, 0);
+        internal static string Greeting(string id) => PeonsText.L(GreetingKey(id));
+        internal static string Farewell(string id) => PeonsText.L(FarewellKey(id));
 
         private static int _round;
 
@@ -46,10 +51,10 @@ namespace PeonsPeasants.Npcs
         internal static string Line(string family, string id)
         {
             if (!Talk.TryGetValue(family ?? "", out string[] lines)) lines = Talk["Services"];
-            return Pick(lines, id, _round++);
+            return PeonsText.L(Pick(lines, id, _round++));
         }
 
-        /// <summary>A speech bubble over an NPC (Valheim's own, as Haldor's).</summary>
+        /// <summary>A speech bubble over an NPC (Valheim's own, as Haldor's). The text is already in the player's language.</summary>
         internal static void Say(GameObject npc, string text, float height = 2.2f)
         {
             if (Chat.instance == null || Hud.instance == null || string.IsNullOrEmpty(text)) return;

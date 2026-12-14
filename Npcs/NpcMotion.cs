@@ -254,20 +254,42 @@ namespace PeonsPeasants.Npcs
 
     /// <summary>
     /// The NPC module's own per-frame hook on the server and the clients: made once, in the ZNetScene.Awake that registers the prefabs (NpcPrefabs), so the
-    /// module needs nothing from Plugin.cs to be called. It gives the standers their roam and moves the world walkers.
+    /// module needs nothing from Plugin.cs to be called. It gives the standers their roam and moves the world walkers, and keeps the marks at
+    /// the townsfolk's feet (NpcMarks).
     /// </summary>
     internal sealed class NpcDriver : MonoBehaviour
     {
         private float _next;
+        private bool _marksFailed;
 
         // five times a second is all either needs (the RPCs are registered within a fifth of a second of a session starting; the rest is clocks of seconds)
         private void Update()
         {
+            Marks(false);       // a clock compare on most frames; it asks twice a second
             if (Time.unscaledTime < _next) return;
             _next = Time.unscaledTime + 0.2f;
             NpcMotion.Tick();
             RouteNet.Tick();
             PlaceCommands.EnsureRegistered();
+            QuestLink.Tick();           // a quest mod's door, looked for at each world start; nothing when there is none
+        }
+
+        // after the bodies have moved this frame: the rings that are showing follow their people
+        private void LateUpdate() => Marks(true);
+
+        // a fault in the marks is logged once and never reaches the walkers above
+        private void Marks(bool late)
+        {
+            try
+            {
+                if (late) NpcMarks.LateTick();
+                else NpcMarks.Tick();
+            }
+            catch (System.Exception e)
+            {
+                if (!_marksFailed) Plugin.Log.LogError($"[marks] {e}");
+                _marksFailed = true;
+            }
         }
     }
 

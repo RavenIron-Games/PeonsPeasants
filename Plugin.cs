@@ -14,6 +14,7 @@ namespace PeonsPeasants
     [BepInDependency("BetterContinents", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.wubarrk.betterworlds", BepInDependency.DependencyFlags.SoftDependency)]   // MapFolder.cs reads its world folder
     [BepInDependency("infinity_hammer", BepInDependency.DependencyFlags.SoftDependency)]   // the Peon tools (Npcs/HammerBridge.cs); never a build reference
+    [BepInDependency(Npcs.QuestLinkRules.PluginId, BepInDependency.DependencyFlags.SoftDependency)]   // a quest mod's public door (Npcs/QuestLink.cs); never a build reference
     [BepInIncompatibility("wubarrk.valtimaonline")]   // that mod carries these same NPCs: both loaded would double every townsperson
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -43,6 +44,17 @@ namespace PeonsPeasants
             failed += Patch(typeof(Vendors.VendorServer.SavePatch));
             failed += Patch(typeof(Vendors.VendorServer.ShutdownPatch));
             failed += Patch(typeof(Vendors.VendorWindow.GatePatch));
+            // 9L: the mod's words in the player's language (PeonsLocalization.cs). The files are read once here; a Localization that is already
+            // up gets the words now, a later one (and every change of language) from the SetupLanguage postfix.
+            failed += Patch(typeof(PeonsLocalization.SetupLanguagePatch));
+            try
+            {
+                PeonsLocalization.Init();
+            }
+            catch (Exception e)
+            {
+                Log.LogError($"[localization] {e}");
+            }
             try
             {
                 Npcs.NpcCommands.Register();

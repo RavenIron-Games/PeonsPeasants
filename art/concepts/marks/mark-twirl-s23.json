@@ -1,0 +1,158 @@
+{
+ "key": "mark-twirl-s23",
+ "seed": 23,
+ "name": "two ribbons, taller and faster",
+ "title": "The rune twirl  \u00b7  take B: two ribbons, taller and faster",
+ "cost": "What it costs in the game, built as TortalPortal builds its twirl: 2 particle systems for each marked person (about 26 glow and 26 rune particles alive at once) and 4 flat pieces on the ground; no light, no shader of its own, nothing sent or saved. Round 3's take B was 14 sprites.",
+ "subtitle": "Changed from round 3's take B: the same two strands in number, but no longer fixed: TWO heads chase each other round the person, ankle to head, a quarter faster than take A, each dropping its own ribbon. Taken from TortalPortal: the dropped trail, the weave, the fade, and its many shades of one colour. The ring at the feet is round 3's, whole.",
+ "strip_title": "Six moments of one turn, left to right: the head runs round and its ribbon hangs where it was dropped. Nothing is named here, on purpose.",
+ "counts": {
+  "glow": 26,
+  "runes": 26,
+  "motes": 0,
+  "ground": 4,
+  "systems": 2
+ },
+ "take": {
+  "name": "two ribbons, taller and faster",
+  "heads": 2,
+  "omega": 2.8,
+  "low": 0.2,
+  "high": 1.65,
+  "ring": 12,
+  "motes": 0,
+  "changed": "Changed from round 3's take B: the same two strands in number, but no longer fixed: TWO heads chase each other round the person, ankle to head, a quarter faster than take A, each dropping its own ribbon. Taken from TortalPortal: the dropped trail, the weave, the fade, and its many shades of one colour. The ring at the feet is round 3's, whole."
+ },
+ "w": 1920,
+ "h": 1080,
+ "fov_v": 65.0,
+ "figures": [
+  {
+   "kind": "offer",
+   "distance": 3.0,
+   "feet": [
+    464.9,
+    946.3
+   ],
+   "head": [
+    416.8,
+    417.1
+   ],
+   "ring_px": 401.5
+  },
+  {
+   "kind": "ready",
+   "distance": 3.0,
+   "feet": [
+    745.5,
+    885.4
+   ],
+   "head": [
+    727.2,
+    417.1
+   ],
+   "ring_px": 351.4
+  },
+  {
+   "kind": "progress",
+   "distance": 3.0,
+   "feet": [
+    1013.8,
+    871.2
+   ],
+   "head": [
+    1018.2,
+    417.1
+   ],
+   "ring_px": 339.8
+  },
+  {
+   "kind": "offer",
+   "distance": 12.0,
+   "feet": [
+    1244.8,
+    543.8
+   ],
+   "head": [
+    1251.0,
+    417.1
+   ],
+   "ring_px": 89.5
+  },
+  {
+   "kind": "ready",
+   "distance": 12.0,
+   "feet": [
+    1367.8,
+    550.4
+   ],
+   "head": [
+    1377.1,
+    417.1
+   ],
+   "ring_px": 94.3
+  },
+  {
+   "kind": "progress",
+   "distance": 12.0,
+   "feet": [
+    1490.3,
+    558.8
+   ],
+   "head": [
+    1503.2,
+    417.1
+   ],
+   "ring_px": 100.4
+  },
+  {
+   "kind": "offer",
+   "distance": 28.0,
+   "feet": [
+    1602.8,
+    482.3
+   ],
+   "head": [
+    1609.9,
+    417.1
+   ],
+   "ring_px": 45.6
+  },
+  {
+   "kind": "ready",
+   "distance": 28.0,
+   "feet": [
+    1698.3,
+    486.0
+   ],
+   "head": [
+    1706.9,
+    417.1
+   ],
+   "ring_px": 48.2
+  },
+  {
+   "kind": "progress",
+   "distance": 28.0,
+   "feet": [
+    1793.6,
+    490.0
+   ],
+   "head": [
+    1803.9,
+    417.1
+   ],
+   "ring_px": 51.0
+  }
+ ],
+ "panels": [
+  "side",
+  "above",
+  "crowd",
+  "slope",
+  "stairs",
+  "grass"
+ ],
+ "blender": "5.3.0",
+ "engine": "BLENDER_EEVEE"
+}

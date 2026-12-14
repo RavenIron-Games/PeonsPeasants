@@ -10,14 +10,27 @@
     <Description>Town NPCs for Valheim: shopkeepers, guildmasters, criers, hirelings, nobles and wanderers, and the shops they keep.</Description>
 
     <!-- ONE source of truth for the version: it flows into the generated PeonsBuild.Version constant that BepInPlugin reads, and the assembly's version. -->
-    <PeonsVersion>0.1.1</PeonsVersion>
+    <PeonsVersion>0.1.2</PeonsVersion>
     <Version>$(PeonsVersion)</Version>
 
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Deterministic>true</Deterministic>
+    <!-- The same source must give the same DLL: the test chain names the DLL it tested by its sha256, and the zip that ships must hold that
+         very file. The .NET SDK (8 and later) otherwise writes the git commit id into the informational version ("0.1.2+<commit>"), so a
+         commit of a document followed by any build gave a different DLL and made every earlier test run evidence for another file
+         (found 2026-12-13: ee5edb27 at commit f5e1fba, 7df9c041 at 6e5ce7d, 94 bytes apart, all of them the commit id and the MVID). -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Studio rule (owner, 2026-11-20; SSRG v1.3 steps 2c and 8): the package ships the PDB that matches the DLL, with no home-folder
+         path in either. Until 0.1.2 this mod built no PDB (DebugType none): a gap, closed here with the settings Fatty and Away from Home
+         use. SourceLink off: it embeds the home path and the commit. Three roots mapped: the project, libs-Tools (ServerSync.cs is
+         compiled from there) and the NuGet cache (the publicizer adds a source file from there). -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <PathMap>$(MSBuildProjectDirectory)=PeonsPeasants</PathMap>
+    <PathMap>$(PathMap),$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../libs-Tools'))=libs-Tools</PathMap>
+    <PathMap Condition="'$(NuGetPackageRoot)' != ''">$(PathMap),$(NuGetPackageRoot)=nuget</PathMap>
     <Optimize>true</Optimize>
-    <DebugType>none</DebugType>
+    <DebugType>portable</DebugType>
 
     <!-- CS8632: ServerSync.cs carries nullable annotations and is compiled in with nullable off. -->
     <NoWarn>CS8632</NoWarn>
@@ -32,7 +45,7 @@
   -->
   <PropertyGroup>
     <LibsTools Condition="'$(LibsTools)' == '' And Exists('$(MSBuildProjectDirectory)/../libs-Tools/assembly_valheim.dll')">$(MSBuildProjectDirectory)/../libs-Tools</LibsTools>
-    <LibsTools Condition="'$(LibsTools)' == ''">$(HOME)/ArchShare/WubarrkCODING/ValheimMods/libs-Tools</LibsTools>
+    <LibsTools Condition="'$(LibsTools)' == ''">$(HOME)/WubarrkCODING/ValheimMods/libs-Tools</LibsTools>
   </PropertyGroup>
 
   <!-- Shared source from libs-Tools, compiled in (the house standard): ServerSync locks the settings to the server (PeonsSync.cs); the gilt frame draws the store. -->
@@ -44,6 +57,11 @@
   <!-- The NPC bodies, carried inside the DLL (MeshyBodies loads them from this resource). A build without the bundle keeps the placeholder bodies. -->
   <ItemGroup>
     <EmbeddedResource Include="Bundles/peonspeasants-bodies.bundle" LogicalName="peonspeasants-bodies.bundle" Condition="Exists('Bundles/peonspeasants-bodies.bundle')" />
+  </ItemGroup>
+
+  <!-- 9L (0.1.2): the built-in languages, embedded as PeonsPeasants.Translations.<Language>.json (PeonsLocalization.cs). -->
+  <ItemGroup>
+    <EmbeddedResource Include="Translations/**/peonspeasants.json" LogicalName="PeonsPeasants.Translations.$([System.String]::Copy('%(RecursiveDir)').Replace('\','').Replace('/','')).json" />
   </ItemGroup>
 
   <!-- The vendor table lives in the release package (HexiumDist/plugins) and is copied beside the built DLL too, where VendorTable reads it. -->
@@ -107,7 +125,7 @@
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <!-- Stage the DLL for the release package (fold-package.py zips HexiumDist/); the vendor table already lives there. -->
     <MakeDir Directories="$(ProjectDir)HexiumDist/plugins" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ProjectDir)HexiumDist/plugins" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ProjectDir)HexiumDist/plugins" />
   </Target>
 
 </Project>
