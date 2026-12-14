@@ -6,7 +6,7 @@
 
 ![ᚹ PEONS & PEASANTS · TOWNSFOLK FOR VALHEIM](https://img.shields.io/badge/PEONS_%26_PEASANTS-TOWNSFOLK_FOR_VALHEIM-c9a227?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMyAxM1YxTDggNEwzIDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UxY2I4OCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 ![VERSION · 0.1.2](https://img.shields.io/badge/VERSION-0.1.2-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
-![SERVER + CLIENT · REQUIRED ON BOTH](https://img.shields.io/badge/SERVER_%2B_CLIENT-REQUIRED_ON_BOTH-1f4e79?style=for-the-badge&labelColor=1b1b1b)
+![SERVER + CLIENT · REQUIRED ON BOTH, 0.1.2+](https://img.shields.io/badge/SERVER_%2B_CLIENT-REQUIRED_ON_BOTH%2C_0.1.2%2B-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | 🎭 **22** | 🪙 **38** | 🛒 **E** | 🔒 **Server** |
 |:-:|:-:|:-:|:-:|
@@ -48,7 +48,7 @@ Shopkeepers, guildmasters, criers, hirelings, nobles and travellers stand at the
 
 **For mod makers,** `MarkerFor` is now read, and `MarkersChanged()`, `AddMarkSource` and `RemoveMarkSource` are new (see V). A mod written against the last version gets its marks with no change.
 
-🔹 Nothing changed on the wire or in a save: a player on the last version can still join.
+🔹 Required on both sides, 0.1.2 or later: a player on 0.1.1, or without the mod, is turned away at the door with a version message.
 
 ---
 
@@ -56,7 +56,8 @@ Shopkeepers, guildmasters, criers, hirelings, nobles and travellers stand at the
 
 | | If… | Then… |
 |---|---|---|
-| 🛑 | you put Peons & Peasants only on the **server** | players see nobody. It goes on the server **and** in every player's game. |
+| 🛑 | a player joins **without** Peons & Peasants, or with **0.1.1** or older | the server turns them away at the door with a version message. It goes on the server **and** in every player's game, 0.1.2 or later. |
+| 🚪 | you put Peons & Peasants only in your **own** game | a server without it turns you away the same way: it must be on the server too. |
 | 📜 | your world has **no NPC file** | nobody appears by themselves. Place people by hand (see III), or give the world a `peonspeasants-npcs.json` (see IV). |
 | 🌍 | you add an NPC file to a world that has **already been saved** | it is not used: a world takes its NPC file only while it is new. People placed by hand work in any world. |
 | 💾 | you are moving from another mod that ships the same townsfolk | this is a fresh start: its NPCs, shelves and keys are not read. The two cannot be loaded together. |
@@ -266,7 +267,7 @@ A handler that throws is caught: the townsperson keeps working. A mark source th
 **The vendor table's own defaults** (`peonspeasants-vendors.json`): a vendor pays back **50%** of a price, restocks every **1** game day, and keeps a purse of **1,000** coins.
 
 <details>
-<summary>📜 <b>The whole ledger</b> — all 24 settings: 15 the server's, 9 yours</summary>
+<summary>📜 <b>The whole ledger</b> — all 26 settings: 15 the server's, 11 yours</summary>
 
 🔒 **The server's**
 
@@ -301,6 +302,8 @@ A handler that throws is caught: the townsperson keeps working. A mark source th
 | NPCs | `Mark Distance` | **30 m** | 5 to 60 |
 | NPCs | `Rune Twirl` | **on** |  |
 | Vendors | `Vendor Diagnostics` | **on** |  |
+| Windows | `Store X` | **-1** |  |
+| Windows | `Store Y` | **-1** |  |
 
 </details>
 
@@ -367,6 +370,8 @@ All safe to leave alone. `BepInEx/config/wubarrk.peonspeasants.cfg`. Every defau
 | 1 NPCs | `NPC Diagnostics` | log seeding and the first NPCs that wake |
 | 1 NPCs | `Write Hammer Tools` | keep the Infinity Hammer tool file |
 | 2 Vendors | `Vendor Diagnostics` | log stores and deals |
+| 3 Windows | `Store X` | where you left the store window, across (-1: centred) |
+| 3 Windows | `Store Y` | where you left the store window, down (-1: centred) |
 
 </details>
 
